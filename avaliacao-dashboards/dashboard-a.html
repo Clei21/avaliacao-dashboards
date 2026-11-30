@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard do jogo educacional</title><style>:root{color-scheme:light;--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,0.10);--chip:#f0efec;--v:#2a78d6;--d:#eb6834;--mec:#1baf7a;--log:#6250d6;--salto:#1baf7a;--derrotar:#eda100;--desviar:#e87ba4;--dl:#6250d6;--okend:#a8a69f;--none:#d6d5ce;--ctx:#cdccc5;--band:rgba(42,120,214,0.13);--h0:#cde2fb;--h1:#9ec5f4;--h2:#6da7ec;--h3:#3987e5;--h4:#256abf;--h5:#184f95;--h6:#0d366b;--h0t:#0b0b0b;--h1t:#0b0b0b;--h2t:#0b0b0b;--h3t:#ffffff;--h4t:#ffffff;--h5t:#ffffff;--h6t:#ffffff;--hna:#efeee9;--hnat:#898781;--tipbg:#0b0b0b;--tipfg:#f0efec;}@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,0.10);--chip:#262624;--v:#3987e5;--d:#d95926;--mec:#199e70;--log:#9085e9;--salto:#199e70;--derrotar:#c98500;--desviar:#d55181;--dl:#9085e9;--okend:#6b6a65;--none:#45443f;--ctx:#454440;--band:rgba(57,135,229,0.20);--h0:#0d366b;--h1:#104281;--h2:#184f95;--h3:#1c5cab;--h4:#2a78d6;--h5:#5598e7;--h6:#86b6ef;--h0t:#ffffff;--h1t:#ffffff;--h2t:#ffffff;--h3t:#ffffff;--h4t:#ffffff;--h5t:#0b0b0b;--h6t:#0b0b0b;--hna:#242422;--hnat:#898781;--tipbg:#f0efec;--tipfg:#0b0b0b;}}:root[data-theme="dark"]{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,0.10);--chip:#262624;--v:#3987e5;--d:#d95926;--mec:#199e70;--log:#9085e9;--salto:#199e70;--derrotar:#c98500;--desviar:#d55181;--dl:#9085e9;--okend:#6b6a65;--none:#45443f;--ctx:#454440;--band:rgba(57,135,229,0.20);--h0:#0d366b;--h1:#104281;--h2:#184f95;--h3:#1c5cab;--h4:#2a78d6;--h5:#5598e7;--h6:#86b6ef;--h0t:#ffffff;--h1t:#ffffff;--h2t:#ffffff;--h3t:#ffffff;--h4t:#ffffff;--h5t:#0b0b0b;--h6t:#0b0b0b;--hna:#242422;--hnat:#898781;--tipbg:#f0efec;--tipfg:#0b0b0b;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header.top{padding:24px 24px 8px;max-width:1280px;margin:0 auto}
+header.top h1{font-size:22px;margin:0 0 4px;font-weight:650}
+header.top p{margin:2px 0;color:var(--ink2)}
+.aviso{margin-top:10px;padding:8px 12px;border-left:3px solid var(--axis);background:var(--surface);color:var(--ink2);border-radius:4px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--grid);padding:0 24px}
+nav.tabs .in{max-width:1280px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav.tabs button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;color:var(--ink2);cursor:pointer}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--v);font-weight:600}
+nav.tabs .sp{flex:1}
+nav.tabs .theme{font-size:12px;border:1px solid var(--grid);border-radius:6px;padding:4px 8px}
+main{max-width:1280px;margin:0 auto;padding:16px 24px 48px}
+section.tab{display:none}section.tab.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card header{margin-bottom:8px}
+.card h3{font-size:15px;margin:0;font-weight:620;display:inline}
+.mid{display:inline-block;font-size:11px;font-weight:600;color:var(--ink2);border:1px solid var(--grid);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:2px}
+.desc{margin:4px 0 6px;color:var(--ink2)}
+.fields{margin:0;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fields code{font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);color:var(--ink2);padding:1px 5px;border-radius:4px}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}
+.sub{font-size:13px;font-weight:600;color:var(--ink2);margin:14px 0 4px}
+.chart-wrap{overflow-x:auto}
+svg.chart{display:block;width:100%;height:auto}
+svg.chart text{fill:var(--ink2);font-size:11px;pointer-events:none}
+svg.chart text.lab{fill:var(--ink2)}
+svg.chart text.ax{fill:var(--muted);font-variant-numeric:tabular-nums}
+svg.chart text.val{fill:var(--ink);font-size:11px;font-variant-numeric:tabular-nums}
+svg.chart text.ttl{fill:var(--ink);font-size:12px;font-weight:600}
+svg.chart .gl{stroke:var(--grid);stroke-width:1}
+svg.chart .bl{stroke:var(--axis);stroke-width:1}
+svg.chart [data-tip]{cursor:default}
+svg.chart .hit{fill:transparent}
+.c-v{fill:var(--v)}.c-d{fill:var(--d)}.c-mec{fill:var(--mec)}.c-log{fill:var(--log)}
+.c-salto{fill:var(--salto)}.c-derrotar{fill:var(--derrotar)}.c-desviar{fill:var(--desviar)}.c-dl{fill:var(--dl)}
+.c-okend{fill:var(--okend)}.c-none{fill:var(--none)}.c-ctx{fill:var(--ctx)}.c-band{fill:var(--band)}
+.l-v{stroke:var(--v)}.l-d{stroke:var(--d)}.l-mec{stroke:var(--mec)}.l-log{stroke:var(--log)}.l-ctx{stroke:var(--ctx)}.l-ink{stroke:var(--ink2)}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ring{stroke:var(--surface);stroke-width:2}
+.hollow{fill:var(--surface);stroke:var(--ink2);stroke-width:2}
+.tick{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.h0{fill:var(--h0)}.h0t{fill:var(--h0t)!important}.h1{fill:var(--h1)}.h1t{fill:var(--h1t)!important}.h2{fill:var(--h2)}.h2t{fill:var(--h2t)!important}.h3{fill:var(--h3)}.h3t{fill:var(--h3t)!important}.h4{fill:var(--h4)}.h4t{fill:var(--h4t)!important}.h5{fill:var(--h5)}.h5t{fill:var(--h5t)!important}.h6{fill:var(--h6)}.h6t{fill:var(--h6t)!important}
+.hna{fill:var(--hna)}.hnat{fill:var(--hnat)!important}
+svg.chart text.ct{font-size:11px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin:4px 0 6px}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.legend i.line{height:2px;width:16px;border-radius:1px}
+.legend i.dot{border-radius:50%}
+.legend i.tickk{height:2px;width:12px;background:var(--ink)}
+.legend i.bandk{background:var(--band);width:16px}
+.legend i.hollowk{border:2px solid var(--ink2);border-radius:50%;background:var(--surface)}
+.bg-v{background:var(--v)}.bg-d{background:var(--d)}.bg-mec{background:var(--mec)}.bg-log{background:var(--log)}
+.bg-salto{background:var(--salto)}.bg-derrotar{background:var(--derrotar)}.bg-desviar{background:var(--desviar)}.bg-dl{background:var(--dl)}
+.bg-okend{background:var(--okend)}.bg-none{background:var(--none)}.bg-ctx{background:var(--ctx)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.tile .l{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:22px;font-weight:620;margin-top:2px}
+.tile .s{font-size:11.5px;color:var(--muted)}
+.tile .m{font-size:10.5px;color:var(--muted);float:right}
+table.t{border-collapse:collapse;width:100%;font-size:12.5px}
+table.t td:first-child{white-space:nowrap}table.t th,table.t td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+table.t th{color:var(--ink2);font-weight:600;background:var(--surface);position:sticky;top:0}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}details.tv .tw{max-height:480px;overflow-y:auto}
+details.tv{margin-top:8px}details.tv summary{cursor:pointer;color:var(--ink2);font-size:12px}
+.selbar{display:flex;gap:10px;align-items:center;margin:4px 0 16px;flex-wrap:wrap}
+.selbar select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--axis);background:var(--surface);color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.path{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.path span{font:11.5px ui-monospace,Menlo,monospace;background:var(--chip);border-radius:4px;padding:1px 6px}
+.path b{color:var(--muted);font-weight:400}
+.cat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.cat-card h3{margin:0 0 6px;font-size:15px}
+.cat-card dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0;font-size:13px}
+.cat-card dt{color:var(--ink2);font-weight:600}.cat-card dd{margin:0}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--tipbg);color:var(--tipfg);font-size:12px;line-height:1.4;padding:6px 8px;border-radius:6px;max-width:320px;white-space:pre-line;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}header.top,main{padding-left:16px;padding-right:16px}nav.tabs{padding:0 16px}.cat-card dl{grid-template-columns:1fr}}
+nav.tabs button[data-tab]{display:none}</style></head>
+<body>
+<header class="top"><h1>Métricas de interação no jogo educacional</h1>
+<p>5 estudantes · 13 fases · 296 tentativas · 1.366 registros de desafios · gerado em 2026-11-06 01:43</p>
+<p class="aviso">As métricas descrevem o desempenho e a interação <b>registrados no jogo</b>; não comprovam aprendizagem nem indicam, sozinhas, habilidades ou dificuldades dos estudantes. Passe o cursor sobre os gráficos para ver os valores.</p></header>
+<nav class="tabs"><div class="in"><button data-tab="turma" aria-selected="true">Turma</button><button data-tab="estudante" aria-selected="false">Estudante</button><button data-tab="fase" aria-selected="false">Fases</button><button data-tab="desafios" aria-selected="false">Desafios</button><button data-tab="dados" aria-selected="false">Dados e qualidade</button><button data-tab="catalogo" aria-selected="false">Catálogo de métricas</button><span class="sp"></span><button class="theme" id="theme" type="button">Tema: automático</button></div></nav>
+<main>
+<section class="tab on" id="turma"><div class="grid"><article class="card wide"><header><span class="mid">M02 + M01</span><h3>Tentativas, vitórias e derrotas por fase (com status de conclusão)</h3><p class="desc">Nº de tentativas (seções) por estudante e fase, separadas em VITORIA/DERROTA, e taxa de vitória por tentativa. O mapa marca as fases sem status FINALIZADA (M01).</p><p class="fields"><span>Campos dos logs:</span><code>phases[].phase_id</code><code>phases[].status</code><code>phases[].sections[]</code><code>sections[].conclusion</code><code>game_data.number_phases</code><code>game_data.phases_unlocked</code></p></header><p class="sub">Mapa estudante × fase — nº de tentativas (◦ = fase sem status FINALIZADA)</p><div class="chart-wrap"><svg class="chart" viewBox="0 0 1106 158" role="img" aria-label="Tentativas por estudante e fase" style="max-width:1106px;min-width:520px"><text class="ax" x="125.4" y="16" text-anchor="middle">F1</text><text class="ax" x="203.4" y="16" text-anchor="middle">F2</text><text class="ax" x="281.4" y="16" text-anchor="middle">F3</text><text class="ax" x="359.4" y="16" text-anchor="middle">F4</text><text class="ax" x="437.4" y="16" text-anchor="middle">F5</text><text class="ax" x="515.4" y="16" text-anchor="middle">F6</text><text class="ax" x="593.4" y="16" text-anchor="middle">F7</text><text class="ax" x="671.4" y="16" text-anchor="middle">F8</text><text class="ax" x="749.4" y="16" text-anchor="middle">F9</text><text class="ax" x="827.4" y="16" text-anchor="middle">F10</text><text class="ax" x="905.4" y="16" text-anchor="middle">F11</text><text class="ax" x="983.4" y="16" text-anchor="middle">F12</text><text class="ax" x="1061.4" y="16" text-anchor="middle">F13</text><text class="lab" x="78.4" y="41.0" text-anchor="end">Estudante 1</text><rect class="h0" x="87.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 1
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="125.4" y="41.0" text-anchor="middle">1</text><rect class="h1" x="165.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 2
+5 tentativas (1 VITORIA, 4 DERROTA)
+Taxa de vitória por tentativa: 20%
+Status: FINALIZADA"/><text class="ct h1t" x="203.4" y="41.0" text-anchor="middle">5</text><rect class="h3" x="243.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 3
+15 tentativas (1 VITORIA, 14 DERROTA)
+Taxa de vitória por tentativa: 7%
+Status: FINALIZADA"/><text class="ct h3t" x="281.4" y="41.0" text-anchor="middle">15</text><rect class="h0" x="321.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 4
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="359.4" y="41.0" text-anchor="middle">3</text><rect class="h0" x="399.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 5
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="437.4" y="41.0" text-anchor="middle">3</text><rect class="h0" x="477.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 6
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="515.4" y="41.0" text-anchor="middle">2</text><rect class="h0" x="555.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 7
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="593.4" y="41.0" text-anchor="middle">1</text><rect class="h0" x="633.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 8
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="671.4" y="41.0" text-anchor="middle">2</text><rect class="h1" x="711.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 9
+5 tentativas (1 VITORIA, 4 DERROTA)
+Taxa de vitória por tentativa: 20%
+Status: FINALIZADA"/><text class="ct h1t" x="749.4" y="41.0" text-anchor="middle">5</text><rect class="h3" x="789.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 10
+14 tentativas (1 VITORIA, 13 DERROTA)
+Taxa de vitória por tentativa: 7%
+Status: FINALIZADA"/><text class="ct h3t" x="827.4" y="41.0" text-anchor="middle">14</text><rect class="h1" x="867.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 11
+6 tentativas (1 VITORIA, 5 DERROTA)
+Taxa de vitória por tentativa: 17%
+Status: FINALIZADA"/><text class="ct h1t" x="905.4" y="41.0" text-anchor="middle">6</text><rect class="h0" x="945.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 12
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="983.4" y="41.0" text-anchor="middle">2</text><rect class="h1" x="1023.4" y="25.0" width="76" height="24" rx="3" data-tip="Estudante 1 · Fase 13
+7 tentativas (1 VITORIA, 6 DERROTA)
+Taxa de vitória por tentativa: 14%
+Status: FINALIZADA"/><text class="ct h1t" x="1061.4" y="41.0" text-anchor="middle">7</text><text class="lab" x="78.4" y="67.0" text-anchor="end">Estudante 2</text><rect class="h0" x="87.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 1
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="125.4" y="67.0" text-anchor="middle">1</text><rect class="h0" x="165.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 2
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="203.4" y="67.0" text-anchor="middle">2</text><rect class="h0" x="243.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 3
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="281.4" y="67.0" text-anchor="middle">2</text><rect class="h0" x="321.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 4
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="359.4" y="67.0" text-anchor="middle">2</text><rect class="h0" x="399.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 5
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="437.4" y="67.0" text-anchor="middle">2</text><rect class="h1" x="477.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 6
+7 tentativas (1 VITORIA, 6 DERROTA)
+Taxa de vitória por tentativa: 14%
+Status: FINALIZADA"/><text class="ct h1t" x="515.4" y="67.0" text-anchor="middle">7</text><rect class="h0" x="555.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 7
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="593.4" y="67.0" text-anchor="middle">1</text><rect class="h1" x="633.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 8
+7 tentativas (1 VITORIA, 6 DERROTA)
+Taxa de vitória por tentativa: 14%
+Status: FINALIZADA"/><text class="ct h1t" x="671.4" y="67.0" text-anchor="middle">7</text><rect class="h0" x="711.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 9
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="749.4" y="67.0" text-anchor="middle">2</text><rect class="h2" x="789.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 10
+10 tentativas (1 VITORIA, 9 DERROTA)
+Taxa de vitória por tentativa: 10%
+Status: FINALIZADA"/><text class="ct h2t" x="827.4" y="67.0" text-anchor="middle">10</text><rect class="h0" x="867.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 11
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="905.4" y="67.0" text-anchor="middle">2</text><rect class="h0" x="945.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 12
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="983.4" y="67.0" text-anchor="middle">1</text><rect class="h1" x="1023.4" y="51.0" width="76" height="24" rx="3" data-tip="Estudante 2 · Fase 13
+6 tentativas (1 VITORIA, 5 DERROTA)
+Taxa de vitória por tentativa: 17%
+Status: FINALIZADA"/><text class="ct h1t" x="1061.4" y="67.0" text-anchor="middle">6</text><text class="lab" x="78.4" y="93.0" text-anchor="end">Estudante 3</text><rect class="h0" x="87.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 1
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="125.4" y="93.0" text-anchor="middle">1</text><rect class="h0" x="165.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 2
+4 tentativas (1 VITORIA, 3 DERROTA)
+Taxa de vitória por tentativa: 25%
+Status: FINALIZADA"/><text class="ct h0t" x="203.4" y="93.0" text-anchor="middle">4</text><rect class="h0" x="243.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 3
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="281.4" y="93.0" text-anchor="middle">3</text><rect class="h0" x="321.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 4
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="359.4" y="93.0" text-anchor="middle">2</text><rect class="h0" x="399.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 5
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="437.4" y="93.0" text-anchor="middle">2</text><rect class="h0" x="477.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 6
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="515.4" y="93.0" text-anchor="middle">1</text><rect class="h0" x="555.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 7
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="593.4" y="93.0" text-anchor="middle">1</text><rect class="h0" x="633.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 8
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="671.4" y="93.0" text-anchor="middle">2</text><rect class="h0" x="711.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 9
+4 tentativas (1 VITORIA, 3 DERROTA)
+Taxa de vitória por tentativa: 25%
+Status: FINALIZADA"/><text class="ct h0t" x="749.4" y="93.0" text-anchor="middle">4</text><rect class="h6" x="789.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 10
+28 tentativas (1 VITORIA, 27 DERROTA)
+Taxa de vitória por tentativa: 4%
+Status: FINALIZADA"/><text class="ct h6t" x="827.4" y="93.0" text-anchor="middle">28</text><rect class="h1" x="867.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 11
+5 tentativas (1 VITORIA, 4 DERROTA)
+Taxa de vitória por tentativa: 20%
+Status: FINALIZADA"/><text class="ct h1t" x="905.4" y="93.0" text-anchor="middle">5</text><rect class="h0" x="945.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 12
+4 tentativas (1 VITORIA, 3 DERROTA)
+Taxa de vitória por tentativa: 25%
+Status: FINALIZADA"/><text class="ct h0t" x="983.4" y="93.0" text-anchor="middle">4</text><rect class="h5" x="1023.4" y="77.0" width="76" height="24" rx="3" data-tip="Estudante 3 · Fase 13
+24 tentativas (1 VITORIA, 23 DERROTA)
+Taxa de vitória por tentativa: 4%
+Status: FINALIZADA"/><text class="ct h5t" x="1061.4" y="93.0" text-anchor="middle">24</text><text class="lab" x="78.4" y="119.0" text-anchor="end">Estudante 4</text><rect class="h0" x="87.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 1
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="125.4" y="119.0" text-anchor="middle">1</text><rect class="h0" x="165.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 2
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="203.4" y="119.0" text-anchor="middle">1</text><rect class="h0" x="243.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 3
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="281.4" y="119.0" text-anchor="middle">3</text><rect class="h0" x="321.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 4
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="359.4" y="119.0" text-anchor="middle">2</text><rect class="h0" x="399.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 5
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="437.4" y="119.0" text-anchor="middle">3</text><rect class="h1" x="477.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 6
+5 tentativas (1 VITORIA, 4 DERROTA)
+Taxa de vitória por tentativa: 20%
+Status: FINALIZADA"/><text class="ct h1t" x="515.4" y="119.0" text-anchor="middle">5</text><rect class="h0" x="555.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 7
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="593.4" y="119.0" text-anchor="middle">1</text><rect class="h0" x="633.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 8
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="671.4" y="119.0" text-anchor="middle">3</text><rect class="h0" x="711.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 9
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="749.4" y="119.0" text-anchor="middle">3</text><rect class="h3" x="789.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 10
+15 tentativas (1 VITORIA, 14 DERROTA)
+Taxa de vitória por tentativa: 7%
+Status: FINALIZADA"/><text class="ct h3t" x="827.4" y="119.0" text-anchor="middle">15</text><rect class="h0" x="867.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 11
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="905.4" y="119.0" text-anchor="middle">1</text><rect class="h0" x="945.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 12
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="983.4" y="119.0" text-anchor="middle">2</text><rect class="h1" x="1023.4" y="103.0" width="76" height="24" rx="3" data-tip="Estudante 4 · Fase 13
+5 tentativas (1 VITORIA, 4 DERROTA)
+Taxa de vitória por tentativa: 20%
+Status: FINALIZADA"/><text class="ct h1t" x="1061.4" y="119.0" text-anchor="middle">5</text><text class="lab" x="78.4" y="145.0" text-anchor="end">Estudante 5</text><rect class="h0" x="87.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 1
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="125.4" y="145.0" text-anchor="middle">1</text><rect class="h0" x="165.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 2
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="203.4" y="145.0" text-anchor="middle">3</text><rect class="h1" x="243.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 3
+5 tentativas (1 VITORIA, 4 DERROTA)
+Taxa de vitória por tentativa: 20%
+Status: FINALIZADA"/><text class="ct h1t" x="281.4" y="145.0" text-anchor="middle">5</text><rect class="h0" x="321.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 4
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="359.4" y="145.0" text-anchor="middle">2</text><rect class="h0" x="399.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 5
+3 tentativas (1 VITORIA, 2 DERROTA)
+Taxa de vitória por tentativa: 33%
+Status: FINALIZADA"/><text class="ct h0t" x="437.4" y="145.0" text-anchor="middle">3</text><rect class="h2" x="477.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 6
+9 tentativas (1 VITORIA, 8 DERROTA)
+Taxa de vitória por tentativa: 11%
+Status: FINALIZADA"/><text class="ct h2t" x="515.4" y="145.0" text-anchor="middle">9</text><rect class="h0" x="555.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 7
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="593.4" y="145.0" text-anchor="middle">2</text><rect class="h0" x="633.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 8
+4 tentativas (1 VITORIA, 3 DERROTA)
+Taxa de vitória por tentativa: 25%
+Status: FINALIZADA"/><text class="ct h0t" x="671.4" y="145.0" text-anchor="middle">4</text><rect class="h1" x="711.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 9
+7 tentativas (1 VITORIA, 6 DERROTA)
+Taxa de vitória por tentativa: 14%
+Status: FINALIZADA"/><text class="ct h1t" x="749.4" y="145.0" text-anchor="middle">7</text><rect class="h0" x="789.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 10
+4 tentativas (1 VITORIA, 3 DERROTA)
+Taxa de vitória por tentativa: 25%
+Status: FINALIZADA"/><text class="ct h0t" x="827.4" y="145.0" text-anchor="middle">4</text><rect class="h0" x="867.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 11
+2 tentativas (1 VITORIA, 1 DERROTA)
+Taxa de vitória por tentativa: 50%
+Status: FINALIZADA"/><text class="ct h0t" x="905.4" y="145.0" text-anchor="middle">2</text><rect class="h0" x="945.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 12
+1 tentativas (1 VITORIA, 0 DERROTA)
+Taxa de vitória por tentativa: 100%
+Status: FINALIZADA"/><text class="ct h0t" x="983.4" y="145.0" text-anchor="middle">1</text><rect class="h3" x="1023.4" y="129.0" width="76" height="24" rx="3" data-tip="Estudante 5 · Fase 13
+16 tentativas (0 VITORIA, 16 DERROTA)
+Taxa de vitória por tentativa: 0%
+Status: NAO_FINALIZADA"/><text class="ct h3t" x="1061.4" y="145.0" text-anchor="middle">16 ◦</text></svg></div><p class="sub">Tentativas por fase (soma da turma)</p><div class="legend"><span class="k"><i class="bg-v"></i>VITORIA</span><span class="k"><i class="bg-d"></i>DERROTA</span></div><div class="chart-wrap"><svg class="chart" viewBox="0 0 1180 230" role="img" aria-label="Tentativas por fase separadas em vitória e derrota" style="max-width:1180px;min-width:520px"><line class="gl" x1="44" x2="1170" y1="204.0" y2="204.0"/><text class="ax" x="38" y="208.0" text-anchor="end">0</text><line class="gl" x1="44" x2="1170" y1="159.5" y2="159.5"/><text class="ax" x="38" y="163.5" text-anchor="end">20</text><line class="gl" x1="44" x2="1170" y1="115.0" y2="115.0"/><text class="ax" x="38" y="119.0" text-anchor="end">40</text><line class="gl" x1="44" x2="1170" y1="70.5" y2="70.5"/><text class="ax" x="38" y="74.5" text-anchor="end">60</text><line class="gl" x1="44" x2="1170" y1="26.0" y2="26.0"/><text class="ax" x="38" y="30.0" text-anchor="end">80</text><text class="ax" x="4" y="12">tentativas</text><line class="bl" x1="44" x2="1170" y1="204.0" y2="204.0"/><path class="c-v" d="M75.3,204.0V196.9A4,4 0 0 1 79.3,192.9H95.3A4,4 0 0 1 99.3,196.9V204.0Z" data-tip="Fase 1
+VITORIA: 5"/><text class="val" x="87.3" y="188.9" text-anchor="middle">5</text><text class="ax" x="87.3" y="222" text-anchor="middle">F1</text><path class="c-v" d="M161.9,204.0V192.9A0,0 0 0 1 161.9,192.9H185.9A0,0 0 0 1 185.9,192.9V204.0Z" data-tip="Fase 2
+VITORIA: 5"/><path class="c-d" d="M161.9,190.9V174.6A4,4 0 0 1 165.9,170.6H181.9A4,4 0 0 1 185.9,174.6V190.9Z" data-tip="Fase 2
+DERROTA: 10
+Taxa de vitória por tentativa: 33%"/><text class="val" x="173.9" y="166.6" text-anchor="middle">15</text><text class="ax" x="173.9" y="222" text-anchor="middle">F2</text><path class="c-v" d="M248.5,204.0V192.9A0,0 0 0 1 248.5,192.9H272.5A0,0 0 0 1 272.5,192.9V204.0Z" data-tip="Fase 3
+VITORIA: 5"/><path class="c-d" d="M248.5,190.9V145.7A4,4 0 0 1 252.5,141.7H268.5A4,4 0 0 1 272.5,145.7V190.9Z" data-tip="Fase 3
+DERROTA: 23
+Taxa de vitória por tentativa: 18%"/><text class="val" x="260.5" y="137.7" text-anchor="middle">28</text><text class="ax" x="260.5" y="222" text-anchor="middle">F3</text><path class="c-v" d="M335.2,204.0V192.9A0,0 0 0 1 335.2,192.9H359.2A0,0 0 0 1 359.2,192.9V204.0Z" data-tip="Fase 4
+VITORIA: 5"/><path class="c-d" d="M335.2,190.9V183.5A4,4 0 0 1 339.2,179.5H355.2A4,4 0 0 1 359.2,183.5V190.9Z" data-tip="Fase 4
+DERROTA: 6
+Taxa de vitória por tentativa: 45%"/><text class="val" x="347.2" y="175.5" text-anchor="middle">11</text><text class="ax" x="347.2" y="222" text-anchor="middle">F4</text><path class="c-v" d="M421.8,204.0V192.9A0,0 0 0 1 421.8,192.9H445.8A0,0 0 0 1 445.8,192.9V204.0Z" data-tip="Fase 5
+VITORIA: 5"/><path class="c-d" d="M421.8,190.9V179.1A4,4 0 0 1 425.8,175.1H441.8A4,4 0 0 1 445.8,179.1V190.9Z" data-tip="Fase 5
+DERROTA: 8
+Taxa de vitória por tentativa: 38%"/><text class="val" x="433.8" y="171.1" text-anchor="middle">13</text><text class="ax" x="433.8" y="222" text-anchor="middle">F5</text><path class="c-v" d="M508.4,204.0V192.9A0,0 0 0 1 508.4,192.9H532.4A0,0 0 0 1 532.4,192.9V204.0Z" data-tip="Fase 6
+VITORIA: 5"/><path class="c-d" d="M508.4,190.9V154.6A4,4 0 0 1 512.4,150.6H528.4A4,4 0 0 1 532.4,154.6V190.9Z" data-tip="Fase 6
+DERROTA: 19
+Taxa de vitória por tentativa: 21%"/><text class="val" x="520.4" y="146.6" text-anchor="middle">24</text><text class="ax" x="520.4" y="222" text-anchor="middle">F6</text><path class="c-v" d="M595.0,204.0V192.9A0,0 0 0 1 595.0,192.9H619.0A0,0 0 0 1 619.0,192.9V204.0Z" data-tip="Fase 7
+VITORIA: 5"/><path class="c-d" d="M595.0,191.2V191.2A0.5,0.5 0 0 1 595.5,190.7H618.5A0.5,0.5 0 0 1 619.0,191.2V191.2Z" data-tip="Fase 7
+DERROTA: 1
+Taxa de vitória por tentativa: 83%"/><text class="val" x="607.0" y="186.7" text-anchor="middle">6</text><text class="ax" x="607.0" y="222" text-anchor="middle">F7</text><path class="c-v" d="M681.6,204.0V192.9A0,0 0 0 1 681.6,192.9H705.6A0,0 0 0 1 705.6,192.9V204.0Z" data-tip="Fase 8
+VITORIA: 5"/><path class="c-d" d="M681.6,190.9V167.9A4,4 0 0 1 685.6,163.9H701.6A4,4 0 0 1 705.6,167.9V190.9Z" data-tip="Fase 8
+DERROTA: 13
+Taxa de vitória por tentativa: 28%"/><text class="val" x="693.6" y="159.9" text-anchor="middle">18</text><text class="ax" x="693.6" y="222" text-anchor="middle">F8</text><path class="c-v" d="M768.2,204.0V192.9A0,0 0 0 1 768.2,192.9H792.2A0,0 0 0 1 792.2,192.9V204.0Z" data-tip="Fase 9
+VITORIA: 5"/><path class="c-d" d="M768.2,190.9V161.3A4,4 0 0 1 772.2,157.3H788.2A4,4 0 0 1 792.2,161.3V190.9Z" data-tip="Fase 9
+DERROTA: 16
+Taxa de vitória por tentativa: 24%"/><text class="val" x="780.2" y="153.3" text-anchor="middle">21</text><text class="ax" x="780.2" y="222" text-anchor="middle">F9</text><path class="c-v" d="M854.8,204.0V192.9A0,0 0 0 1 854.8,192.9H878.8A0,0 0 0 1 878.8,192.9V204.0Z" data-tip="Fase 10
+VITORIA: 5"/><path class="c-d" d="M854.8,190.9V50.0A4,4 0 0 1 858.8,46.0H874.8A4,4 0 0 1 878.8,50.0V190.9Z" data-tip="Fase 10
+DERROTA: 66
+Taxa de vitória por tentativa: 7%"/><text class="val" x="866.8" y="42.0" text-anchor="middle">71</text><text class="ax" x="866.8" y="222" text-anchor="middle">F10</text><path class="c-v" d="M941.5,204.0V192.9A0,0 0 0 1 941.5,192.9H965.5A0,0 0 0 1 965.5,192.9V204.0Z" data-tip="Fase 11
+VITORIA: 5"/><path class="c-d" d="M941.5,190.9V172.4A4,4 0 0 1 945.5,168.4H961.5A4,4 0 0 1 965.5,172.4V190.9Z" data-tip="Fase 11
+DERROTA: 11
+Taxa de vitória por tentativa: 31%"/><text class="val" x="953.5" y="164.4" text-anchor="middle">16</text><text class="ax" x="953.5" y="222" text-anchor="middle">F11</text><path class="c-v" d="M1028.1,204.0V192.9A0,0 0 0 1 1028.1,192.9H1052.1A0,0 0 0 1 1052.1,192.9V204.0Z" data-tip="Fase 12
+VITORIA: 5"/><path class="c-d" d="M1028.1,190.9V185.8A4,4 0 0 1 1032.1,181.8H1048.1A4,4 0 0 1 1052.1,185.8V190.9Z" data-tip="Fase 12
+DERROTA: 5
+Taxa de vitória por tentativa: 50%"/><text class="val" x="1040.1" y="177.8" text-anchor="middle">10</text><text class="ax" x="1040.1" y="222" text-anchor="middle">F12</text><path class="c-v" d="M1114.7,204.0V195.1A0,0 0 0 1 1114.7,195.1H1138.7A0,0 0 0 1 1138.7,195.1V204.0Z" data-tip="Fase 13
+VITORIA: 4"/><path class="c-d" d="M1114.7,193.1V78.9A4,4 0 0 1 1118.7,74.9H1134.7A4,4 0 0 1 1138.7,78.9V193.1Z" data-tip="Fase 13
+DERROTA: 54
+Taxa de vitória por tentativa: 7%"/><text class="val" x="1126.7" y="70.9" text-anchor="middle">58</text><text class="ax" x="1126.7" y="222" text-anchor="middle">F13</text></svg></div><p class="sub">Tentativas por estudante</p><div class="legend"><span class="k"><i class="bg-v"></i>VITORIA</span><span class="k"><i class="bg-d"></i>DERROTA</span></div><div class="chart-wrap"><svg class="chart" viewBox="0 0 1180 170" role="img" aria-label="Tentativas por estudante" style="max-width:1180px;min-width:520px"><line class="gl" x1="86.4" x2="86.4" y1="8" y2="148"/><text class="ax" x="86.4" y="164" text-anchor="middle">0</text><line class="gl" x1="331.1" x2="331.1" y1="8" y2="148"/><text class="ax" x="331.1" y="164" text-anchor="middle">25</text><line class="gl" x1="575.8" x2="575.8" y1="8" y2="148"/><text class="ax" x="575.8" y="164" text-anchor="middle">50</text><line class="gl" x1="820.5" x2="820.5" y1="8" y2="148"/><text class="ax" x="820.5" y="164" text-anchor="middle">75</text><line class="gl" x1="1065.2" x2="1065.2" y1="8" y2="148"/><text class="ax" x="1065.2" y="164" text-anchor="middle">100</text><text class="lab" x="78.4" y="26.0" text-anchor="end">Estudante 1</text><path class="c-v" d="M86.4,14.0H211.6A0,0 0 0 1 211.6,14.0V30.0A0,0 0 0 1 211.6,30.0H86.4Z" data-tip="Estudante 1
+VITORIA: 13"/><path class="c-d" d="M213.6,14.0H728.4A4,4 0 0 1 732.4,18.0V26.0A4,4 0 0 1 728.4,30.0H213.6Z" data-tip="Estudante 1
+DERROTA: 53"/><text class="val" x="738.4" y="26.0">66 (20% vitória)</text><text class="lab" x="78.4" y="54.0" text-anchor="end">Estudante 2</text><path class="c-v" d="M86.4,42.0H211.6A0,0 0 0 1 211.6,42.0V58.0A0,0 0 0 1 211.6,58.0H86.4Z" data-tip="Estudante 2
+VITORIA: 13"/><path class="c-d" d="M213.6,42.0H522.9A4,4 0 0 1 526.9,46.0V54.0A4,4 0 0 1 522.9,58.0H213.6Z" data-tip="Estudante 2
+DERROTA: 32"/><text class="val" x="532.9" y="54.0">45 (29% vitória)</text><text class="lab" x="78.4" y="82.0" text-anchor="end">Estudante 3</text><path class="c-v" d="M86.4,70.0H211.6A0,0 0 0 1 211.6,70.0V86.0A0,0 0 0 1 211.6,86.0H86.4Z" data-tip="Estudante 3
+VITORIA: 13"/><path class="c-d" d="M213.6,70.0H875.2A4,4 0 0 1 879.2,74.0V82.0A4,4 0 0 1 875.2,86.0H213.6Z" data-tip="Estudante 3
+DERROTA: 68"/><text class="val" x="885.2" y="82.0">81 (16% vitória)</text><text class="lab" x="78.4" y="110.0" text-anchor="end">Estudante 4</text><path class="c-v" d="M86.4,98.0H211.6A0,0 0 0 1 211.6,98.0V114.0A0,0 0 0 1 211.6,114.0H86.4Z" data-tip="Estudante 4
+VITORIA: 13"/><path class="c-d" d="M213.6,98.0H522.9A4,4 0 0 1 526.9,102.0V110.0A4,4 0 0 1 522.9,114.0H213.6Z" data-tip="Estudante 4
+DERROTA: 32"/><text class="val" x="532.9" y="110.0">45 (29% vitória)</text><text class="lab" x="78.4" y="138.0" text-anchor="end">Estudante 5</text><path class="c-v" d="M86.4,126.0H201.9A0,0 0 0 1 201.9,126.0V142.0A0,0 0 0 1 201.9,142.0H86.4Z" data-tip="Estudante 5
+VITORIA: 12"/><path class="c-d" d="M203.9,126.0H659.9A4,4 0 0 1 663.9,130.0V138.0A4,4 0 0 1 659.9,142.0H203.9Z" data-tip="Estudante 5
+DERROTA: 47"/><text class="val" x="669.9" y="138.0">59 (20% vitória)</text></svg></div><details class="tv"><summary>Ver dados em tabela</summary><div class="tw"><table class="t"><thead><tr><th class="">Fase</th><th class="n">Soma</th><th class="n">Média</th><th class="n">Mediana</th><th class="n">Mín.</th><th class="n">Máx.</th><th class="n">Vitórias</th><th class="n">Taxa de vitória</th></tr></thead><tbody><tr><td class="">Fase 1</td><td class="n">5</td><td class="n">1,0</td><td class="n">1,0</td><td class="n">1</td><td class="n">1</td><td class="n">5</td><td class="n">100%</td></tr><tr><td class="">Fase 2</td><td class="n">15</td><td class="n">3,0</td><td class="n">3,0</td><td class="n">1</td><td class="n">5</td><td class="n">5</td><td class="n">33%</td></tr><tr><td class="">Fase 3</td><td class="n">28</td><td class="n">5,6</td><td class="n">3,0</td><td class="n">2</td><td class="n">15</td><td class="n">5</td><td class="n">18%</td></tr><tr><td class="">Fase 4</td><td class="n">11</td><td class="n">2,2</td><td class="n">2,0</td><td class="n">2</td><td class="n">3</td><td class="n">5</td><td class="n">45%</td></tr><tr><td class="">Fase 5</td><td class="n">13</td><td class="n">2,6</td><td class="n">3,0</td><td class="n">2</td><td class="n">3</td><td class="n">5</td><td class="n">38%</td></tr><tr><td class="">Fase 6</td><td class="n">24</td><td class="n">4,8</td><td class="n">5,0</td><td class="n">1</td><td class="n">9</td><td class="n">5</td><td class="n">21%</td></tr><tr><td class="">Fase 7</td><td class="n">6</td><td class="n">1,2</td><td class="n">1,0</td><td class="n">1</td><td class="n">2</td><td class="n">5</td><td class="n">83%</td></tr><tr><td class="">Fase 8</td><td class="n">18</td><td class="n">3,6</td><td class="n">3,0</td><td class="n">2</td><td class="n">7</td><td class="n">5</td><td class="n">28%</td></tr><tr><td class="">Fase 9</td><td class="n">21</td><td class="n">4,2</td><td class="n">4,0</td><td class="n">2</td><td class="n">7</td><td class="n">5</td><td class="n">24%</td></tr><tr><td class="">Fase 10</td><td class="n">71</td><td class="n">14,2</td><td class="n">14,0</td><td class="n">4</td><td class="n">28</td><td class="n">5</td><td class="n">7%</td></tr><tr><td class="">Fase 11</td><td class="n">16</td><td class="n">3,2</td><td class="n">2,0</td><td class="n">1</td><td class="n">6</td><td class="n">5</td><td class="n">31%</td></tr><tr><td class="">Fase 12</td><td class="n">10</td><td class="n">2,0</td><td class="n">2,0</td><td class="n">1</td><td class="n">4</td><td class="n">5</td><td class="n">50%</td></tr><tr><td class="">Fase 13</td><td class="n">58</td><td class="n">11,6</td><td class="n">7,0</td><td class="n">5</td><td class="n">24</td><td class="n">4</td><td class="n">7%</td></tr></tbody></table></div></details><p class=note>Na Fase 4 há seções com início sobreposto à seção anterior (ver M19); elas são contadas como foram registradas.</p></article><article class="card"><header><span class="mid">M03</span><h3>Tentativas até a primeira vitória</h3><p class="desc">Posição da primeira seção com VITORIA em cada fase (1 = vitória na primeira tentativa).</p><p class="fields"><span>Campos dos logs:</span><code>phases[].phase_id</code><code>sections[] (ordem do array)</code><code>sections[].conclusion</code></p></header><div class="legend"><span class="k"><i class="line bg-v"></i>Mediana da turma</span><span class="k"><i class="bandk"></i>Faixa mín.–máx.</span><span class="k"><i class="dot bg-ctx"></i>Cada estudante</span></div><div class="chart-wrap"><svg class="chart" viewBox="0 0 560 230" role="img" aria-label="Tentativas até a primeira vitória por fase" style="max-width:560px;min-width:520px"><line class="gl" x1="44" x2="546" y1="204.0" y2="204.0"/><text class="ax" x="38" y="208.0" text-anchor="end">0</text><line class="gl" x1="44" x2="546" y1="144.7" y2="144.7"/><text class="ax" x="38" y="148.7" text-anchor="end">10</text><line class="gl" x1="44" x2="546" y1="85.3" y2="85.3"/><text class="ax" x="38" y="89.3" text-anchor="end">20</text><line class="gl" x1="44" x2="546" y1="26.0" y2="26.0"/><text class="ax" x="38" y="30.0" text-anchor="end">30</text><text class="ax" x="4" y="12">tentativas</text><text class="ax" x="63.3" y="222" text-anchor="middle">F1</text><text class="ax" x="101.9" y="222" text-anchor="middle">F2</text><text class="ax" x="140.5" y="222" text-anchor="middle">F3</text><text class="ax" x="179.2" y="222" text-anchor="middle">F4</text><text class="ax" x="217.8" y="222" text-anchor="middle">F5</text><text class="ax" x="256.4" y="222" text-anchor="middle">F6</text><text class="ax" x="295.0" y="222" text-anchor="middle">F7</text><text class="ax" x="333.6" y="222" text-anchor="middle">F8</text><text class="ax" x="372.2" y="222" text-anchor="middle">F9</text><text class="ax" x="410.8" y="222" text-anchor="middle">F10</text><text class="ax" x="449.5" y="222" text-anchor="middle">F11</text><text class="ax" x="488.1" y="222" text-anchor="middle">F12</text><text class="ax" x="526.7" y="222" text-anchor="middle">F13</text><polygon class="c-band" points="63.3,198.1 101.9,174.3 140.5,115.0 179.2,192.1 217.8,186.2 256.4,150.6 295.0,192.1 333.6,162.5 372.2,162.5 410.8,37.9 449.5,168.4 488.1,180.3 526.7,61.6 526.7,174.3 488.1,198.1 449.5,198.1 410.8,180.3 372.2,192.1 333.6,192.1 295.0,198.1 256.4,198.1 217.8,192.1 179.2,198.1 140.5,192.1 101.9,198.1 63.3,198.1"/><path class="ln l-v" d="M63.3,198.1L101.9,186.2L140.5,186.2L179.2,198.1L217.8,186.2L256.4,174.3L295.0,198.1L333.6,186.2L372.2,180.3L410.8,120.9L449.5,192.1L488.1,192.1L526.7,165.4"/><circle class="c-v ring" cx="63.3" cy="198.1" r="4"/><circle class="hit" cx="63.3" cy="198.1" r="9" data-tip="Fase 1
+Mediana: 1,0
+Mín. 1 · Máx. 1
+Vitória na 1ª tentativa: 5 estudante(s)"/><circle class="c-v ring" cx="101.9" cy="186.2" r="4"/><circle class="hit" cx="101.9" cy="186.2" r="9" data-tip="Fase 2
+Mediana: 3,0
+Mín. 1 · Máx. 5
+Vitória na 1ª tentativa: 1 estudante(s)"/><circle class="c-v ring" cx="140.5" cy="186.2" r="4"/><circle class="hit" cx="140.5" cy="186.2" r="9" data-tip="Fase 3
+Mediana: 3,0
+Mín. 2 · Máx. 15
+Vitória na 1ª tentativa: 0 estudante(s)"/><circle class="c-v ring" cx="179.2" cy="198.1" r="4"/><circle class="hit" cx="179.2" cy="198.1" r="9" data-tip="Fase 4
+Mediana: 1,0
+Mín. 1 · Máx. 2
+Vitória na 1ª tentativa: 3 estudante(s)"/><circle class="c-v ring" cx="217.8" cy="186.2" r="4"/><circle class="hit" cx="217.8" cy="186.2" r="9" data-tip="Fase 5
+Mediana: 3,0
+Mín. 2 · Máx. 3
+Vitória na 1ª tentativa: 0 estudante(s)"/><circle class="c-v ring" cx="256.4" cy="174.3" r="4"/><circle class="hit" cx="256.4" cy="174.3" r="9" data-tip="Fase 6
+Mediana: 5,0
+Mín. 1 · Máx. 9
+Vitória na 1ª tentativa: 1 estudante(s)"/><circle class="c-v ring" cx="295.0" cy="198.1" r="4"/><circle class="hit" cx="295.0" cy="198.1" r="9" data-tip="Fase 7
+Mediana: 1,0
+Mín. 1 · Máx. 2
+Vitória na 1ª tentativa: 4 estudante(s)"/><circle class="c-v ring" cx="333.6" cy="186.2" r="4"/><circle class="hit" cx="333.6" cy="186.2" r="9" data-tip="Fase 8
+Mediana: 3,0
+Mín. 2 · Máx. 7
+Vitória na 1ª tentativa: 0 estudante(s)"/><circle class="c-v ring" cx="372.2" cy="180.3" r="4"/><circle class="hit" cx="372.2" cy="180.3" r="9" data-tip="Fase 9
+Mediana: 4,0
+Mín. 2 · Máx. 7
+Vitória na 1ª tentativa: 0 estudante(s)"/><circle class="c-v ring" cx="410.8" cy="120.9" r="4"/><circle class="hit" cx="410.8" cy="120.9" r="9" data-tip="Fase 10
+Mediana: 14,0
+Mín. 4 · Máx. 28
+Vitória na 1ª tentativa: 0 estudante(s)"/><circle class="c-v ring" cx="449.5" cy="192.1" r="4"/><circle class="hit" cx="449.5" cy="192.1" r="9" data-tip="Fase 11
+Mediana: 2,0
+Mín. 1 · Máx. 6
+Vitória na 1ª tentativa: 1 estudante(s)"/><circle class="c-v ring" cx="488.1" cy="192.1" r="4"/><circle class="hit" cx="488.1" cy="192.1" r="9" data-tip="Fase 12
+Mediana: 2,0
+Mín. 1 · Máx. 4
+Vitória na 1ª tentativa: 2 estudante(s)"/><circle class="c-v ring" cx="526.7" cy="165.4" r="4"/><circle class="hit" cx="526.7" cy="165.4" r="9" data-tip="Fase 13
+Mediana: 6,5
+Mín. 5 · Máx. 24
+Vitória na 1ª tentativa: 0 estudante(s)"/><circle class="c-ctx ring" cx="63.3" cy="198.1" r="4"/><circle class="hit" cx="63.3" cy="198.1" r="8" data-tip="Estudante 1 · Fase 1
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="63.3" cy="198.1" r="4"/><circle class="hit" cx="63.3" cy="198.1" r="8" data-tip="Estudante 2 · Fase 1
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="63.3" cy="198.1" r="4"/><circle class="hit" cx="63.3" cy="198.1" r="8" data-tip="Estudante 3 · Fase 1
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="63.3" cy="198.1" r="4"/><circle class="hit" cx="63.3" cy="198.1" r="8" data-tip="Estudante 4 · Fase 1
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="63.3" cy="198.1" r="4"/><circle class="hit" cx="63.3" cy="198.1" r="8" data-tip="Estudante 5 · Fase 1
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="101.9" cy="174.3" r="4"/><circle class="hit" cx="101.9" cy="174.3" r="8" data-tip="Estudante 1 · Fase 2
+Primeira vitória na tentativa 5"/><circle class="c-ctx ring" cx="101.9" cy="192.1" r="4"/><circle class="hit" cx="101.9" cy="192.1" r="8" data-tip="Estudante 2 · Fase 2
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="101.9" cy="180.3" r="4"/><circle class="hit" cx="101.9" cy="180.3" r="8" data-tip="Estudante 3 · Fase 2
+Primeira vitória na tentativa 4"/><circle class="c-ctx ring" cx="101.9" cy="198.1" r="4"/><circle class="hit" cx="101.9" cy="198.1" r="8" data-tip="Estudante 4 · Fase 2
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="101.9" cy="186.2" r="4"/><circle class="hit" cx="101.9" cy="186.2" r="8" data-tip="Estudante 5 · Fase 2
+Primeira vitória na tentativa 3"/><circle class="c-ctx ring" cx="140.5" cy="115.0" r="4"/><circle class="hit" cx="140.5" cy="115.0" r="8" data-tip="Estudante 1 · Fase 3
+Primeira vitória na tentativa 15"/><circle class="c-ctx ring" cx="140.5" cy="192.1" r="4"/><circle class="hit" cx="140.5" cy="192.1" r="8" data-tip="Estudante 2 · Fase 3
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="140.5" cy="186.2" r="4"/><circle class="hit" cx="140.5" cy="186.2" r="8" data-tip="Estudante 3 · Fase 3
+Primeira vitória na tentativa 3"/><circle class="c-ctx ring" cx="140.5" cy="186.2" r="4"/><circle class="hit" cx="140.5" cy="186.2" r="8" data-tip="Estudante 4 · Fase 3
+Primeira vitória na tentativa 3"/><circle class="c-ctx ring" cx="140.5" cy="174.3" r="4"/><circle class="hit" cx="140.5" cy="174.3" r="8" data-tip="Estudante 5 · Fase 3
+Primeira vitória na tentativa 5"/><circle class="c-ctx ring" cx="179.2" cy="192.1" r="4"/><circle class="hit" cx="179.2" cy="192.1" r="8" data-tip="Estudante 1 · Fase 4
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="179.2" cy="198.1" r="4"/><circle class="hit" cx="179.2" cy="198.1" r="8" data-tip="Estudante 2 · Fase 4
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="179.2" cy="192.1" r="4"/><circle class="hit" cx="179.2" cy="192.1" r="8" data-tip="Estudante 3 · Fase 4
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="179.2" cy="198.1" r="4"/><circle class="hit" cx="179.2" cy="198.1" r="8" data-tip="Estudante 4 · Fase 4
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="179.2" cy="198.1" r="4"/><circle class="hit" cx="179.2" cy="198.1" r="8" data-tip="Estudante 5 · Fase 4
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="217.8" cy="186.2" r="4"/><circle class="hit" cx="217.8" cy="186.2" r="8" data-tip="Estudante 1 · Fase 5
+Primeira vitória na tentativa 3"/><circle class="c-ctx ring" cx="217.8" cy="192.1" r="4"/><circle class="hit" cx="217.8" cy="192.1" r="8" data-tip="Estudante 2 · Fase 5
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="217.8" cy="192.1" r="4"/><circle class="hit" cx="217.8" cy="192.1" r="8" data-tip="Estudante 3 · Fase 5
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="217.8" cy="186.2" r="4"/><circle class="hit" cx="217.8" cy="186.2" r="8" data-tip="Estudante 4 · Fase 5
+Primeira vitória na tentativa 3"/><circle class="c-ctx ring" cx="217.8" cy="186.2" r="4"/><circle class="hit" cx="217.8" cy="186.2" r="8" data-tip="Estudante 5 · Fase 5
+Primeira vitória na tentativa 3"/><circle class="c-ctx ring" cx="256.4" cy="192.1" r="4"/><circle class="hit" cx="256.4" cy="192.1" r="8" data-tip="Estudante 1 · Fase 6
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="256.4" cy="162.5" r="4"/><circle class="hit" cx="256.4" cy="162.5" r="8" data-tip="Estudante 2 · Fase 6
+Primeira vitória na tentativa 7"/><circle class="c-ctx ring" cx="256.4" cy="198.1" r="4"/><circle class="hit" cx="256.4" cy="198.1" r="8" data-tip="Estudante 3 · Fase 6
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="256.4" cy="174.3" r="4"/><circle class="hit" cx="256.4" cy="174.3" r="8" data-tip="Estudante 4 · Fase 6
+Primeira vitória na tentativa 5"/><circle class="c-ctx ring" cx="256.4" cy="150.6" r="4"/><circle class="hit" cx="256.4" cy="150.6" r="8" data-tip="Estudante 5 · Fase 6
+Primeira vitória na tentativa 9"/><circle class="c-ctx ring" cx="295.0" cy="198.1" r="4"/><circle class="hit" cx="295.0" cy="198.1" r="8" data-tip="Estudante 1 · Fase 7
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="295.0" cy="198.1" r="4"/><circle class="hit" cx="295.0" cy="198.1" r="8" data-tip="Estudante 2 · Fase 7
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="295.0" cy="198.1" r="4"/><circle class="hit" cx="295.0" cy="198.1" r="8" data-tip="Estudante 3 · Fase 7
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="295.0" cy="198.1" r="4"/><circle class="hit" cx="295.0" cy="198.1" r="8" data-tip="Estudante 4 · Fase 7
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="295.0" cy="192.1" r="4"/><circle class="hit" cx="295.0" cy="192.1" r="8" data-tip="Estudante 5 · Fase 7
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="333.6" cy="192.1" r="4"/><circle class="hit" cx="333.6" cy="192.1" r="8" data-tip="Estudante 1 · Fase 8
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="333.6" cy="162.5" r="4"/><circle class="hit" cx="333.6" cy="162.5" r="8" data-tip="Estudante 2 · Fase 8
+Primeira vitória na tentativa 7"/><circle class="c-ctx ring" cx="333.6" cy="192.1" r="4"/><circle class="hit" cx="333.6" cy="192.1" r="8" data-tip="Estudante 3 · Fase 8
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="333.6" cy="186.2" r="4"/><circle class="hit" cx="333.6" cy="186.2" r="8" data-tip="Estudante 4 · Fase 8
+Primeira vitória na tentativa 3"/><circle class="c-ctx ring" cx="333.6" cy="180.3" r="4"/><circle class="hit" cx="333.6" cy="180.3" r="8" data-tip="Estudante 5 · Fase 8
+Primeira vitória na tentativa 4"/><circle class="c-ctx ring" cx="372.2" cy="174.3" r="4"/><circle class="hit" cx="372.2" cy="174.3" r="8" data-tip="Estudante 1 · Fase 9
+Primeira vitória na tentativa 5"/><circle class="c-ctx ring" cx="372.2" cy="192.1" r="4"/><circle class="hit" cx="372.2" cy="192.1" r="8" data-tip="Estudante 2 · Fase 9
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="372.2" cy="180.3" r="4"/><circle class="hit" cx="372.2" cy="180.3" r="8" data-tip="Estudante 3 · Fase 9
+Primeira vitória na tentativa 4"/><circle class="c-ctx ring" cx="372.2" cy="186.2" r="4"/><circle class="hit" cx="372.2" cy="186.2" r="8" data-tip="Estudante 4 · Fase 9
+Primeira vitória na tentativa 3"/><circle class="c-ctx ring" cx="372.2" cy="162.5" r="4"/><circle class="hit" cx="372.2" cy="162.5" r="8" data-tip="Estudante 5 · Fase 9
+Primeira vitória na tentativa 7"/><circle class="c-ctx ring" cx="410.8" cy="120.9" r="4"/><circle class="hit" cx="410.8" cy="120.9" r="8" data-tip="Estudante 1 · Fase 10
+Primeira vitória na tentativa 14"/><circle class="c-ctx ring" cx="410.8" cy="144.7" r="4"/><circle class="hit" cx="410.8" cy="144.7" r="8" data-tip="Estudante 2 · Fase 10
+Primeira vitória na tentativa 10"/><circle class="c-ctx ring" cx="410.8" cy="37.9" r="4"/><circle class="hit" cx="410.8" cy="37.9" r="8" data-tip="Estudante 3 · Fase 10
+Primeira vitória na tentativa 28"/><circle class="c-ctx ring" cx="410.8" cy="115.0" r="4"/><circle class="hit" cx="410.8" cy="115.0" r="8" data-tip="Estudante 4 · Fase 10
+Primeira vitória na tentativa 15"/><circle class="c-ctx ring" cx="410.8" cy="180.3" r="4"/><circle class="hit" cx="410.8" cy="180.3" r="8" data-tip="Estudante 5 · Fase 10
+Primeira vitória na tentativa 4"/><circle class="c-ctx ring" cx="449.5" cy="168.4" r="4"/><circle class="hit" cx="449.5" cy="168.4" r="8" data-tip="Estudante 1 · Fase 11
+Primeira vitória na tentativa 6"/><circle class="c-ctx ring" cx="449.5" cy="192.1" r="4"/><circle class="hit" cx="449.5" cy="192.1" r="8" data-tip="Estudante 2 · Fase 11
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="449.5" cy="174.3" r="4"/><circle class="hit" cx="449.5" cy="174.3" r="8" data-tip="Estudante 3 · Fase 11
+Primeira vitória na tentativa 5"/><circle class="c-ctx ring" cx="449.5" cy="198.1" r="4"/><circle class="hit" cx="449.5" cy="198.1" r="8" data-tip="Estudante 4 · Fase 11
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="449.5" cy="192.1" r="4"/><circle class="hit" cx="449.5" cy="192.1" r="8" data-tip="Estudante 5 · Fase 11
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="488.1" cy="192.1" r="4"/><circle class="hit" cx="488.1" cy="192.1" r="8" data-tip="Estudante 1 · Fase 12
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="488.1" cy="198.1" r="4"/><circle class="hit" cx="488.1" cy="198.1" r="8" data-tip="Estudante 2 · Fase 12
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="488.1" cy="180.3" r="4"/><circle class="hit" cx="488.1" cy="180.3" r="8" data-tip="Estudante 3 · Fase 12
+Primeira vitória na tentativa 4"/><circle class="c-ctx ring" cx="488.1" cy="192.1" r="4"/><circle class="hit" cx="488.1" cy="192.1" r="8" data-tip="Estudante 4 · Fase 12
+Primeira vitória na tentativa 2"/><circle class="c-ctx ring" cx="488.1" cy="198.1" r="4"/><circle class="hit" cx="488.1" cy="198.1" r="8" data-tip="Estudante 5 · Fase 12
+Primeira vitória na tentativa 1"/><circle class="c-ctx ring" cx="526.7" cy="162.5" r="4"/><circle class="hit" cx="526.7" cy="162.5" r="8" data-tip="Estudante 1 · Fase 13
+Primeira vitória na tentativa 7"/><circle class="c-ctx ring" cx="526.7" cy="168.4" r="4"/><circle class="hit" cx="526.7" cy="168.4" r="8" data-tip="Estudante 2 · Fase 13
+Primeira vitória na tentativa 6"/><circle class="c-ctx ring" cx="526.7" cy="61.6" r="4"/><circle class="hit" cx="526.7" cy="61.6" r="8" data-tip="Estudante 3 · Fase 13
+Primeira vitória na tentativa 24"/><circle class="c-ctx ring" cx="526.7" cy="174.3" r="4"/><circle class="hit" cx="526.7" cy="174.3" r="8" data-tip="Estudante 4 · Fase 13
+Primeira vitória na tentativa 5"/></svg></div><details class="tv"><summary>Ver dados em tabela</summary><div class="tw"><table class="t"><thead><tr><th class="">Fase</th><th class="n">Estudante 1</th><th class="n">Estudante 2</th><th class="n">Estudante 3</th><th class="n">Estudante 4</th><th class="n">Estudante 5</th><th class="n">Mediana</th><th class="n">Vitória na 1ª</th></tr></thead><tbody><tr><td class="">Fase 1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1,0</td><td class="n">5</td></tr><tr><td class="">Fase 2</td><td class="n">5</td><td class="n">2</td><td class="n">4</td><td class="n">1</td><td class="n">3</td><td class="n">3,0</td><td class="n">1</td></tr><tr><td class="">Fase 3</td><td class="n">15</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">5</td><td class="n">3,0</td><td class="n">0</td></tr><tr><td class="">Fase 4</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">1,0</td><td class="n">3</td></tr><tr><td class="">Fase 5</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">3,0</td><td class="n">0</td></tr><tr><td class="">Fase 6</td><td class="n">2</td><td class="n">7</td><td class="n">1</td><td class="n">5</td><td class="n">9</td><td class="n">5,0</td><td class="n">1</td></tr><tr><td class="">Fase 7</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">1,0</td><td class="n">4</td></tr><tr><td class="">Fase 8</td><td class="n">2</td><td class="n">7</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">3,0</td><td class="n">0</td></tr><tr><td class="">Fase 9</td><td class="n">5</td><td class="n">2</td><td class="n">4</td><td class="n">3</td><td class="n">7</td><td class="n">4,0</td><td class="n">0</td></tr><tr><td class="">Fase 10</td><td class="n">14</td><td class="n">10</td><td class="n">28</td><td class="n">15</td><td class="n">4</td><td class="n">14,0</td><td class="n">0</td></tr><tr><td class="">Fase 11</td><td class="n">6</td><td class="n">2</td><td class="n">5</td><td class="n">1</td><td class="n">2</td><td class="n">2,0</td><td class="n">1</td></tr><tr><td class="">Fase 12</td><td class="n">2</td><td class="n">1</td><td class="n">4</td><td class="n">2</td><td class="n">1</td><td class="n">2,0</td><td class="n">2</td></tr><tr><td class="">Fase 13</td><td class="n">7</td><td class="n">6</td><td class="n">24</td><td class="n">5</td><td class="n">—</td><td class="n">6,5</td><td class="n">0</td></tr></tbody></table></div></details><p class=note>Valores altos indicam muitas tentativas registradas, não dificuldade de aprendizagem.</p></article><article class="card wide"><header><span class="mid">M11</span><h3>Desempenho por desafio específico (exceto saltos)</h3><p class="desc">Registros, sucessos e posição do primeiro sucesso para cada desafio nomeado em cada fase.</p><p class="fields"><span>Campos dos logs:</span><code>phases[].phase_id</code><code>finalized_challenges[].name</code><code>finalized_challenges[].type</code><code>finalized_challenges[].success</code><code>sections[] (ordem)</code></p></header><p class="sub">Sucessos/registros por fase e desafio (cor = taxa; tooltip traz o registro do 1º sucesso)</p><div class="chart-wrap"><svg class="chart" viewBox="0 0 854 470" role="img" aria-label="Desafios por fase e estudante" style="max-width:854px;min-width:520px"><text class="ax" x="320.0" y="16" text-anchor="middle">E1</text><text class="ax" x="416.0" y="16" text-anchor="middle">E2</text><text class="ax" x="512.0" y="16" text-anchor="middle">E3</text><text class="ax" x="608.0" y="16" text-anchor="middle">E4</text><text class="ax" x="704.0" y="16" text-anchor="middle">E5</text><text class="ax" x="800.0" y="16" text-anchor="middle">Turma</text><text class="lab" x="264.0" y="41.0" text-anchor="end">F2 · DL1</text><rect class="h1" x="273.0" y="25.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 2 · DL1 (Lógica)
+Taxa: 25%
+1º sucesso no registro: 4
+Tentativas com registro: 3 de 5"/><text class="ct h1t" x="320.0" y="41.0" text-anchor="middle">1/4</text><rect class="h3" x="369.0" y="25.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 2 · DL1 (Lógica)
+Taxa: 50%
+1º sucesso no registro: 2
+Tentativas com registro: 2 de 2"/><text class="ct h3t" x="416.0" y="41.0" text-anchor="middle">1/2</text><rect class="h1" x="465.0" y="25.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 2 · DL1 (Lógica)
+Taxa: 25%
+1º sucesso no registro: 4
+Tentativas com registro: 3 de 4"/><text class="ct h1t" x="512.0" y="41.0" text-anchor="middle">1/4</text><rect class="h6" x="561.0" y="25.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 2 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 1"/><text class="ct h6t" x="608.0" y="41.0" text-anchor="middle">1/1</text><rect class="h2" x="657.0" y="25.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 2 · DL1 (Lógica)
+Taxa: 33%
+1º sucesso no registro: 2
+Tentativas com registro: 3 de 3"/><text class="ct h2t" x="704.0" y="41.0" text-anchor="middle">1/3</text><rect class="h2" x="753.0" y="25.0" width="94" height="24" rx="3" data-tip="Turma · Fase 2 · DL1 (Lógica)
+Taxa: 36%
+Estudantes com sucesso: 5 de 5"/><text class="ct h2t" x="800.0" y="41.0" text-anchor="middle">5/14</text><text class="lab" x="264.0" y="67.0" text-anchor="end">F3 · DL1</text><rect class="h0" x="273.0" y="51.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 3 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 14 de 15"/><text class="ct h0t" x="320.0" y="67.0" text-anchor="middle">0/16</text><rect class="h0" x="369.0" y="51.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 3 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 2 de 2"/><text class="ct h0t" x="416.0" y="67.0" text-anchor="middle">0/2</text><rect class="h0" x="465.0" y="51.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 3 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 3 de 3"/><text class="ct h0t" x="512.0" y="67.0" text-anchor="middle">0/3</text><rect class="h0" x="561.0" y="51.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 3 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 3 de 3"/><text class="ct h0t" x="608.0" y="67.0" text-anchor="middle">0/3</text><rect class="h0" x="657.0" y="51.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 3 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 5 de 5"/><text class="ct h0t" x="704.0" y="67.0" text-anchor="middle">0/5</text><rect class="h0" x="753.0" y="51.0" width="94" height="24" rx="3" data-tip="Turma · Fase 3 · DL1 (Lógica)
+Taxa: 0%
+Estudantes com sucesso: 0 de 5"/><text class="ct h0t" x="800.0" y="67.0" text-anchor="middle">0/29</text><text class="lab" x="264.0" y="93.0" text-anchor="end">F3 · DL3</text><rect class="h1" x="273.0" y="77.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 3 · DL3 (Lógica)
+Taxa: 22%
+1º sucesso no registro: 4
+Tentativas com registro: 7 de 15"/><text class="ct h1t" x="320.0" y="93.0" text-anchor="middle">2/9</text><rect class="h6" x="369.0" y="77.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 3 · DL3 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 2"/><text class="ct h6t" x="416.0" y="93.0" text-anchor="middle">1/1</text><rect class="h6" x="465.0" y="77.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 3 · DL3 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 3"/><text class="ct h6t" x="512.0" y="93.0" text-anchor="middle">1/1</text><rect class="h3" x="561.0" y="77.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 3 · DL3 (Lógica)
+Taxa: 50%
+1º sucesso no registro: 2
+Tentativas com registro: 1 de 3"/><text class="ct h3t" x="608.0" y="93.0" text-anchor="middle">1/2</text><rect class="h4" x="657.0" y="77.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 3 · DL3 (Lógica)
+Taxa: 67%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 5"/><text class="ct h4t" x="704.0" y="93.0" text-anchor="middle">2/3</text><rect class="h3" x="753.0" y="77.0" width="94" height="24" rx="3" data-tip="Turma · Fase 3 · DL3 (Lógica)
+Taxa: 44%
+Estudantes com sucesso: 5 de 5"/><text class="ct h3t" x="800.0" y="93.0" text-anchor="middle">7/16</text><text class="lab" x="264.0" y="119.0" text-anchor="end">F3 · DL4</text><rect class="h6" x="273.0" y="103.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 3 · DL4 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 15"/><text class="ct h6t" x="320.0" y="119.0" text-anchor="middle">1/1</text><rect class="hna" x="369.0" y="103.0" width="94" height="24" rx="3" data-tip="F3 · DL4 · Estudante 2
+sem registro"/><text class="ct hnat" x="416.0" y="119.0" text-anchor="middle">—</text><rect class="hna" x="465.0" y="103.0" width="94" height="24" rx="3" data-tip="F3 · DL4 · Estudante 3
+sem registro"/><text class="ct hnat" x="512.0" y="119.0" text-anchor="middle">—</text><rect class="hna" x="561.0" y="103.0" width="94" height="24" rx="3" data-tip="F3 · DL4 · Estudante 4
+sem registro"/><text class="ct hnat" x="608.0" y="119.0" text-anchor="middle">—</text><rect class="hna" x="657.0" y="103.0" width="94" height="24" rx="3" data-tip="F3 · DL4 · Estudante 5
+sem registro"/><text class="ct hnat" x="704.0" y="119.0" text-anchor="middle">—</text><rect class="h6" x="753.0" y="103.0" width="94" height="24" rx="3" data-tip="Turma · Fase 3 · DL4 (Lógica)
+Taxa: 100%
+Estudantes com sucesso: 1 de 1"/><text class="ct h6t" x="800.0" y="119.0" text-anchor="middle">1/1</text><text class="lab" x="264.0" y="145.0" text-anchor="end">F4 · DL1</text><rect class="h0" x="273.0" y="129.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 4 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 3 de 3"/><text class="ct h0t" x="320.0" y="145.0" text-anchor="middle">0/3</text><rect class="h0" x="369.0" y="129.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 4 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 2 de 2"/><text class="ct h0t" x="416.0" y="145.0" text-anchor="middle">0/2</text><rect class="h6" x="465.0" y="129.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 4 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 2"/><text class="ct h6t" x="512.0" y="145.0" text-anchor="middle">2/2</text><rect class="h0" x="561.0" y="129.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 4 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 2 de 2"/><text class="ct h0t" x="608.0" y="145.0" text-anchor="middle">0/2</text><rect class="h6" x="657.0" y="129.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 4 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 2"/><text class="ct h6t" x="704.0" y="145.0" text-anchor="middle">2/2</text><rect class="h2" x="753.0" y="129.0" width="94" height="24" rx="3" data-tip="Turma · Fase 4 · DL1 (Lógica)
+Taxa: 36%
+Estudantes com sucesso: 2 de 5"/><text class="ct h2t" x="800.0" y="145.0" text-anchor="middle">4/11</text><text class="lab" x="264.0" y="171.0" text-anchor="end">F4 · DL2</text><rect class="hna" x="273.0" y="155.0" width="94" height="24" rx="3" data-tip="F4 · DL2 · Estudante 1
+sem registro"/><text class="ct hnat" x="320.0" y="171.0" text-anchor="middle">—</text><rect class="h6" x="369.0" y="155.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 4 · DL2 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 2"/><text class="ct h6t" x="416.0" y="171.0" text-anchor="middle">1/1</text><rect class="h0" x="465.0" y="155.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 4 · DL2 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 1 de 2"/><text class="ct h0t" x="512.0" y="171.0" text-anchor="middle">0/1</text><rect class="hna" x="561.0" y="155.0" width="94" height="24" rx="3" data-tip="F4 · DL2 · Estudante 4
+sem registro"/><text class="ct hnat" x="608.0" y="171.0" text-anchor="middle">—</text><rect class="h2" x="657.0" y="155.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 4 · DL2 (Lógica)
+Taxa: 33%
+1º sucesso no registro: 3
+Tentativas com registro: 2 de 2"/><text class="ct h2t" x="704.0" y="171.0" text-anchor="middle">1/3</text><rect class="h2" x="753.0" y="155.0" width="94" height="24" rx="3" data-tip="Turma · Fase 4 · DL2 (Lógica)
+Taxa: 40%
+Estudantes com sucesso: 2 de 3"/><text class="ct h2t" x="800.0" y="171.0" text-anchor="middle">2/5</text><text class="lab" x="264.0" y="197.0" text-anchor="end">F5 · DL1</text><rect class="h0" x="273.0" y="181.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 5 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 3 de 3"/><text class="ct h0t" x="320.0" y="197.0" text-anchor="middle">0/4</text><rect class="h0" x="369.0" y="181.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 5 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 2 de 2"/><text class="ct h0t" x="416.0" y="197.0" text-anchor="middle">0/2</text><rect class="h0" x="465.0" y="181.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 5 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 2 de 2"/><text class="ct h0t" x="512.0" y="197.0" text-anchor="middle">0/2</text><rect class="h0" x="561.0" y="181.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 5 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 3 de 3"/><text class="ct h0t" x="608.0" y="197.0" text-anchor="middle">0/3</text><rect class="h0" x="657.0" y="181.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 5 · DL1 (Lógica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 3 de 3"/><text class="ct h0t" x="704.0" y="197.0" text-anchor="middle">0/3</text><rect class="h0" x="753.0" y="181.0" width="94" height="24" rx="3" data-tip="Turma · Fase 5 · DL1 (Lógica)
+Taxa: 0%
+Estudantes com sucesso: 0 de 5"/><text class="ct h0t" x="800.0" y="197.0" text-anchor="middle">0/14</text><text class="lab" x="264.0" y="223.0" text-anchor="end">F6 · DL1</text><rect class="h6" x="273.0" y="207.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 6 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 2"/><text class="ct h6t" x="320.0" y="223.0" text-anchor="middle">2/2</text><rect class="h4" x="369.0" y="207.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 6 · DL1 (Lógica)
+Taxa: 62%
+1º sucesso no registro: 2
+Tentativas com registro: 7 de 7"/><text class="ct h4t" x="416.0" y="223.0" text-anchor="middle">5/8</text><rect class="h6" x="465.0" y="207.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 6 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 1"/><text class="ct h6t" x="512.0" y="223.0" text-anchor="middle">1/1</text><rect class="h3" x="561.0" y="207.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 6 · DL1 (Lógica)
+Taxa: 50%
+1º sucesso no registro: 1
+Tentativas com registro: 5 de 5"/><text class="ct h3t" x="608.0" y="223.0" text-anchor="middle">3/6</text><rect class="h0" x="657.0" y="207.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 6 · DL1 (Lógica)
+Taxa: 11%
+1º sucesso no registro: 9
+Tentativas com registro: 9 de 9"/><text class="ct h0t" x="704.0" y="223.0" text-anchor="middle">1/9</text><rect class="h3" x="753.0" y="207.0" width="94" height="24" rx="3" data-tip="Turma · Fase 6 · DL1 (Lógica)
+Taxa: 46%
+Estudantes com sucesso: 5 de 5"/><text class="ct h3t" x="800.0" y="223.0" text-anchor="middle">12/26</text><text class="lab" x="264.0" y="249.0" text-anchor="end">F6 · DL2</text><rect class="h4" x="273.0" y="233.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 6 · DL2 (Lógica)
+Taxa: 67%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 2"/><text class="ct h4t" x="320.0" y="249.0" text-anchor="middle">2/3</text><rect class="h3" x="369.0" y="233.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 6 · DL2 (Lógica)
+Taxa: 44%
+1º sucesso no registro: 3
+Tentativas com registro: 4 de 7"/><text class="ct h3t" x="416.0" y="249.0" text-anchor="middle">4/9</text><rect class="h3" x="465.0" y="233.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 6 · DL2 (Lógica)
+Taxa: 50%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 1"/><text class="ct h3t" x="512.0" y="249.0" text-anchor="middle">1/2</text><rect class="h5" x="561.0" y="233.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 6 · DL2 (Lógica)
+Taxa: 75%
+1º sucesso no registro: 1
+Tentativas com registro: 3 de 5"/><text class="ct h5t" x="608.0" y="249.0" text-anchor="middle">3/4</text><rect class="h4" x="657.0" y="233.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 6 · DL2 (Lógica)
+Taxa: 67%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 9"/><text class="ct h4t" x="704.0" y="249.0" text-anchor="middle">2/3</text><rect class="h3" x="753.0" y="233.0" width="94" height="24" rx="3" data-tip="Turma · Fase 6 · DL2 (Lógica)
+Taxa: 57%
+Estudantes com sucesso: 5 de 5"/><text class="ct h3t" x="800.0" y="249.0" text-anchor="middle">12/21</text><text class="lab" x="264.0" y="275.0" text-anchor="end">F8 · Derrotar Inimigo Inimigo</text><rect class="h2" x="273.0" y="259.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 8 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 33%
+1º sucesso no registro: 3
+Tentativas com registro: 2 de 2"/><text class="ct h2t" x="320.0" y="275.0" text-anchor="middle">1/3</text><rect class="h2" x="369.0" y="259.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 8 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 40%
+1º sucesso no registro: 4
+Tentativas com registro: 4 de 7"/><text class="ct h2t" x="416.0" y="275.0" text-anchor="middle">2/5</text><rect class="h2" x="465.0" y="259.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 8 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 33%
+1º sucesso no registro: 3
+Tentativas com registro: 2 de 2"/><text class="ct h2t" x="512.0" y="275.0" text-anchor="middle">1/3</text><rect class="h1" x="561.0" y="259.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 8 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 25%
+1º sucesso no registro: 4
+Tentativas com registro: 3 de 3"/><text class="ct h1t" x="608.0" y="275.0" text-anchor="middle">1/4</text><rect class="h1" x="657.0" y="259.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 8 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 25%
+1º sucesso no registro: 4
+Tentativas com registro: 4 de 4"/><text class="ct h1t" x="704.0" y="275.0" text-anchor="middle">1/4</text><rect class="h2" x="753.0" y="259.0" width="94" height="24" rx="3" data-tip="Turma · Fase 8 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 32%
+Estudantes com sucesso: 5 de 5"/><text class="ct h2t" x="800.0" y="275.0" text-anchor="middle">6/19</text><text class="lab" x="264.0" y="301.0" text-anchor="end">F9 · DL1</text><rect class="h6" x="273.0" y="285.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 9 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 4 de 5"/><text class="ct h6t" x="320.0" y="301.0" text-anchor="middle">4/4</text><rect class="h6" x="369.0" y="285.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 9 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 2"/><text class="ct h6t" x="416.0" y="301.0" text-anchor="middle">1/1</text><rect class="h6" x="465.0" y="285.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 9 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 4"/><text class="ct h6t" x="512.0" y="301.0" text-anchor="middle">2/2</text><rect class="h6" x="561.0" y="285.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 9 · DL1 (Lógica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 3"/><text class="ct h6t" x="608.0" y="301.0" text-anchor="middle">2/2</text><rect class="hna" x="657.0" y="285.0" width="94" height="24" rx="3" data-tip="F9 · DL1 · Estudante 5
+sem registro"/><text class="ct hnat" x="704.0" y="301.0" text-anchor="middle">—</text><rect class="h6" x="753.0" y="285.0" width="94" height="24" rx="3" data-tip="Turma · Fase 9 · DL1 (Lógica)
+Taxa: 100%
+Estudantes com sucesso: 4 de 4"/><text class="ct h6t" x="800.0" y="301.0" text-anchor="middle">9/9</text><text class="lab" x="264.0" y="327.0" text-anchor="end">F9 · Derrotar Inimigo Inimigo</text><rect class="h6" x="273.0" y="311.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 9 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 5 de 5"/><text class="ct h6t" x="320.0" y="327.0" text-anchor="middle">5/5</text><rect class="h6" x="369.0" y="311.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 9 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 2"/><text class="ct h6t" x="416.0" y="327.0" text-anchor="middle">1/1</text><rect class="h6" x="465.0" y="311.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 9 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 4"/><text class="ct h6t" x="512.0" y="327.0" text-anchor="middle">1/1</text><rect class="h6" x="561.0" y="311.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 9 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 3 de 3"/><text class="ct h6t" x="608.0" y="327.0" text-anchor="middle">3/3</text><rect class="h6" x="657.0" y="311.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 9 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 7"/><text class="ct h6t" x="704.0" y="327.0" text-anchor="middle">1/1</text><rect class="h6" x="753.0" y="311.0" width="94" height="24" rx="3" data-tip="Turma · Fase 9 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+Estudantes com sucesso: 5 de 5"/><text class="ct h6t" x="800.0" y="327.0" text-anchor="middle">11/11</text><text class="lab" x="264.0" y="353.0" text-anchor="end">F10 · Derrotar Inimigo Inimigo</text><rect class="h4" x="273.0" y="337.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 10 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 67%
+1º sucesso no registro: 1
+Tentativas com registro: 11 de 14"/><text class="ct h4t" x="320.0" y="353.0" text-anchor="middle">8/12</text><rect class="h6" x="369.0" y="337.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 10 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 10"/><text class="ct h6t" x="416.0" y="353.0" text-anchor="middle">1/1</text><rect class="h4" x="465.0" y="337.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 10 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 58%
+1º sucesso no registro: 2
+Tentativas com registro: 19 de 28"/><text class="ct h4t" x="512.0" y="353.0" text-anchor="middle">11/19</text><rect class="h5" x="561.0" y="337.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 10 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 83%
+1º sucesso no registro: 1
+Tentativas com registro: 6 de 15"/><text class="ct h5t" x="608.0" y="353.0" text-anchor="middle">5/6</text><rect class="h6" x="657.0" y="337.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 10 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 2 de 4"/><text class="ct h6t" x="704.0" y="353.0" text-anchor="middle">2/2</text><rect class="h4" x="753.0" y="337.0" width="94" height="24" rx="3" data-tip="Turma · Fase 10 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 68%
+Estudantes com sucesso: 5 de 5"/><text class="ct h4t" x="800.0" y="353.0" text-anchor="middle">27/40</text><text class="lab" x="264.0" y="379.0" text-anchor="end">F10 · Derrotar Inimigo Inimigo (1)</text><rect class="h6" x="273.0" y="363.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 10 · Derrotar Inimigo Inimigo (1) (Mecânica)
+Taxa: 90%
+1º sucesso no registro: 1
+Tentativas com registro: 10 de 14"/><text class="ct h6t" x="320.0" y="379.0" text-anchor="middle">9/10</text><rect class="h3" x="369.0" y="363.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 10 · Derrotar Inimigo Inimigo (1) (Mecânica)
+Taxa: 57%
+1º sucesso no registro: 2
+Tentativas com registro: 7 de 10"/><text class="ct h3t" x="416.0" y="379.0" text-anchor="middle">4/7</text><rect class="h5" x="465.0" y="363.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 10 · Derrotar Inimigo Inimigo (1) (Mecânica)
+Taxa: 71%
+1º sucesso no registro: 1
+Tentativas com registro: 7 de 28"/><text class="ct h5t" x="512.0" y="379.0" text-anchor="middle">5/7</text><rect class="h5" x="561.0" y="363.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 10 · Derrotar Inimigo Inimigo (1) (Mecânica)
+Taxa: 75%
+1º sucesso no registro: 1
+Tentativas com registro: 8 de 15"/><text class="ct h5t" x="608.0" y="379.0" text-anchor="middle">6/8</text><rect class="h6" x="657.0" y="363.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 10 · Derrotar Inimigo Inimigo (1) (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 4 de 4"/><text class="ct h6t" x="704.0" y="379.0" text-anchor="middle">4/4</text><rect class="h5" x="753.0" y="363.0" width="94" height="24" rx="3" data-tip="Turma · Fase 10 · Derrotar Inimigo Inimigo (1) (Mecânica)
+Taxa: 78%
+Estudantes com sucesso: 5 de 5"/><text class="ct h5t" x="800.0" y="379.0" text-anchor="middle">28/36</text><text class="lab" x="264.0" y="405.0" text-anchor="end">F12 · Derrotar Inimigo Inimigo</text><rect class="h3" x="273.0" y="389.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 12 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 50%
+1º sucesso no registro: 2
+Tentativas com registro: 2 de 2"/><text class="ct h3t" x="320.0" y="405.0" text-anchor="middle">1/2</text><rect class="h6" x="369.0" y="389.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 12 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 1"/><text class="ct h6t" x="416.0" y="405.0" text-anchor="middle">1/1</text><rect class="h0" x="465.0" y="389.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 12 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 1 de 4"/><text class="ct h0t" x="512.0" y="405.0" text-anchor="middle">0/2</text><rect class="h6" x="561.0" y="389.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 12 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 2"/><text class="ct h6t" x="608.0" y="405.0" text-anchor="middle">1/1</text><rect class="h6" x="657.0" y="389.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 12 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 100%
+1º sucesso no registro: 1
+Tentativas com registro: 1 de 1"/><text class="ct h6t" x="704.0" y="405.0" text-anchor="middle">1/1</text><rect class="h3" x="753.0" y="389.0" width="94" height="24" rx="3" data-tip="Turma · Fase 12 · Derrotar Inimigo Inimigo (Mecânica)
+Taxa: 57%
+Estudantes com sucesso: 4 de 5"/><text class="ct h3t" x="800.0" y="405.0" text-anchor="middle">4/7</text><text class="lab" x="264.0" y="431.0" text-anchor="end">F13 · Derrotar Inimigo Boss</text><rect class="hna" x="273.0" y="415.0" width="94" height="24" rx="3" data-tip="F13 · Derrotar Inimigo Boss · Estudante 1
+sem registro"/><text class="ct hnat" x="320.0" y="431.0" text-anchor="middle">—</text><rect class="hna" x="369.0" y="415.0" width="94" height="24" rx="3" data-tip="F13 · Derrotar Inimigo Boss · Estudante 2
+sem registro"/><text class="ct hnat" x="416.0" y="431.0" text-anchor="middle">—</text><rect class="h0" x="465.0" y="415.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 13 · Derrotar Inimigo Boss (Mecânica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 1 de 24"/><text class="ct h0t" x="512.0" y="431.0" text-anchor="middle">0/2</text><rect class="hna" x="561.0" y="415.0" width="94" height="24" rx="3" data-tip="F13 · Derrotar Inimigo Boss · Estudante 4
+sem registro"/><text class="ct hnat" x="608.0" y="431.0" text-anchor="middle">—</text><rect class="hna" x="657.0" y="415.0" width="94" height="24" rx="3" data-tip="F13 · Derrotar Inimigo Boss · Estudante 5
+sem registro"/><text class="ct hnat" x="704.0" y="431.0" text-anchor="middle">—</text><rect class="h0" x="753.0" y="415.0" width="94" height="24" rx="3" data-tip="Turma · Fase 13 · Derrotar Inimigo Boss (Mecânica)
+Taxa: 0%
+Estudantes com sucesso: 0 de 1"/><text class="ct h0t" x="800.0" y="431.0" text-anchor="middle">0/2</text><text class="lab" x="264.0" y="457.0" text-anchor="end">F13 · Desviar Ataque Inimigo LinhaAtaque</text><rect class="h0" x="273.0" y="441.0" width="94" height="24" rx="3" data-tip="Estudante 1 · Fase 13 · Desviar Ataque Inimigo LinhaAtaque (Mecânica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 6 de 7"/><text class="ct h0t" x="320.0" y="457.0" text-anchor="middle">0/14</text><rect class="h0" x="369.0" y="441.0" width="94" height="24" rx="3" data-tip="Estudante 2 · Fase 13 · Desviar Ataque Inimigo LinhaAtaque (Mecânica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 6 de 6"/><text class="ct h0t" x="416.0" y="457.0" text-anchor="middle">0/14</text><rect class="h0" x="465.0" y="441.0" width="94" height="24" rx="3" data-tip="Estudante 3 · Fase 13 · Desviar Ataque Inimigo LinhaAtaque (Mecânica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 16 de 24"/><text class="ct h0t" x="512.0" y="457.0" text-anchor="middle">0/30</text><rect class="h0" x="561.0" y="441.0" width="94" height="24" rx="3" data-tip="Estudante 4 · Fase 13 · Desviar Ataque Inimigo LinhaAtaque (Mecânica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 4 de 5"/><text class="ct h0t" x="608.0" y="457.0" text-anchor="middle">0/11</text><rect class="h0" x="657.0" y="441.0" width="94" height="24" rx="3" data-tip="Estudante 5 · Fase 13 · Desviar Ataque Inimigo LinhaAtaque (Mecânica)
+Taxa: 0%
+1º sucesso no registro: nenhum
+Tentativas com registro: 12 de 16"/><text class="ct h0t" x="704.0" y="457.0" text-anchor="middle">0/29</text><rect class="h0" x="753.0" y="441.0" width="94" height="24" rx="3" data-tip="Turma · Fase 13 · Desviar Ataque Inimigo LinhaAtaque (Mecânica)
+Taxa: 0%
+Estudantes com sucesso: 0 de 5"/><text class="ct h0t" x="800.0" y="457.0" text-anchor="middle">0/98</text></svg></div><p class="sub">Mesmo nome somado em todas as fases (leitura auxiliar)</p><div class="tw"><table class="t"><thead><tr><th class="">Desafio</th><th class="">Fases</th><th class="n">Registros</th><th class="n">Sucessos</th><th class="n">Taxa</th></tr></thead><tbody><tr><td class="">DL1</td><td class="">F2, F3, F4, F5, F6, F9</td><td class="n">103</td><td class="n">30</td><td class="n">29%</td></tr><tr><td class="">DL3</td><td class="">F3</td><td class="n">16</td><td class="n">7</td><td class="n">44%</td></tr><tr><td class="">DL4</td><td class="">F3</td><td class="n">1</td><td class="n">1</td><td class="n">100%</td></tr><tr><td class="">DL2</td><td class="">F6, F4</td><td class="n">26</td><td class="n">14</td><td class="n">54%</td></tr><tr><td class="">Derrotar Inimigo Inimigo</td><td class="">F8, F9, F10, F12</td><td class="n">77</td><td class="n">48</td><td class="n">62%</td></tr><tr><td class="">Derrotar Inimigo Inimigo (1)</td><td class="">F10</td><td class="n">36</td><td class="n">28</td><td class="n">78%</td></tr><tr><td class="">Desviar Ataque Inimigo LinhaAtaque</td><td class="">F13</td><td class="n">98</td><td class="n">0</td><td class="n">0%</td></tr><tr><td class="">Derrotar Inimigo Boss</td><td class="">F13</td><td class="n">2</td><td class="n">0</td><td class="n">0%</td></tr></tbody></table></div><p class=note>Os saltos ficam em M12 porque o nome do salto inclui o destino apenas quando success = true. O mesmo nome em fases diferentes não garante que se trate do mesmo desafio.</p></article><article class="card wide"><header><span class="mid">M10</span><h3>Taxa de sucesso por tipo e categoria de desafio</h3><p class="desc">Proporção de registros com success = true por tipo (campo type) e por categoria derivada do nome.</p><p class="fields"><span>Campos dos logs:</span><code>finalized_challenges[].type</code><code>finalized_challenges[].name</code><code>finalized_challenges[].success</code></p></header><p class="sub">Taxa de sucesso por tipo e categoria (n no tooltip)</p><div class="chart-wrap"><svg class="chart" viewBox="0 0 788 184" role="img" aria-label="Taxa de sucesso por tipo e categoria" style="max-width:788px;min-width:520px"><text class="ax" x="232.4" y="16" text-anchor="middle">E1</text><text class="ax" x="332.4" y="16" text-anchor="middle">E2</text><text class="ax" x="432.4" y="16" text-anchor="middle">E3</text><text class="ax" x="532.4" y="16" text-anchor="middle">E4</text><text class="ax" x="632.4" y="16" text-anchor="middle">E5</text><text class="ax" x="732.4" y="16" text-anchor="middle">Turma</text><text class="lab" x="174.4" y="41.0" text-anchor="end">Tipo Mecânica</text><rect class="h5" x="183.4" y="25.0" width="98" height="24" rx="3" data-tip="Estudante 1 · Mecânica
+204 de 256 registros com sucesso (80%)"/><text class="ct h5t" x="232.4" y="41.0" text-anchor="middle">80%</text><rect class="h5" x="283.4" y="25.0" width="98" height="24" rx="3" data-tip="Estudante 2 · Mecânica
+132 de 166 registros com sucesso (80%)"/><text class="ct h5t" x="332.4" y="41.0" text-anchor="middle">80%</text><rect class="h5" x="383.4" y="25.0" width="98" height="24" rx="3" data-tip="Estudante 3 · Mecânica
+313 de 394 registros com sucesso (79%)"/><text class="ct h5t" x="432.4" y="41.0" text-anchor="middle">79%</text><rect class="h5" x="483.4" y="25.0" width="98" height="24" rx="3" data-tip="Estudante 4 · Mecânica
+168 de 201 registros com sucesso (84%)"/><text class="ct h5t" x="532.4" y="41.0" text-anchor="middle">84%</text><rect class="h4" x="583.4" y="25.0" width="98" height="24" rx="3" data-tip="Estudante 5 · Mecânica
+142 de 203 registros com sucesso (70%)"/><text class="ct h4t" x="632.4" y="41.0" text-anchor="middle">70%</text><rect class="h5" x="683.4" y="25.0" width="98" height="24" rx="3" data-tip="Turma · Mecânica
+959 de 1220 registros com sucesso (79%)"/><text class="ct h5t" x="732.4" y="41.0" text-anchor="middle">79%</text><text class="lab" x="174.4" y="67.0" text-anchor="end">  · Salto</text><rect class="h5" x="183.4" y="51.0" width="98" height="24" rx="3" data-tip="Estudante 1 · Salto
+180 de 210 registros com sucesso (86%)"/><text class="ct h5t" x="232.4" y="67.0" text-anchor="middle">86%</text><rect class="h6" x="283.4" y="51.0" width="98" height="24" rx="3" data-tip="Estudante 2 · Salto
+123 de 137 registros com sucesso (90%)"/><text class="ct h6t" x="332.4" y="67.0" text-anchor="middle">90%</text><rect class="h6" x="383.4" y="51.0" width="98" height="24" rx="3" data-tip="Estudante 3 · Salto
+295 de 330 registros com sucesso (89%)"/><text class="ct h6t" x="432.4" y="67.0" text-anchor="middle">89%</text><rect class="h6" x="483.4" y="51.0" width="98" height="24" rx="3" data-tip="Estudante 4 · Salto
+152 de 168 registros com sucesso (90%)"/><text class="ct h6t" x="532.4" y="67.0" text-anchor="middle">90%</text><rect class="h5" x="583.4" y="51.0" width="98" height="24" rx="3" data-tip="Estudante 5 · Salto
+133 de 162 registros com sucesso (82%)"/><text class="ct h5t" x="632.4" y="67.0" text-anchor="middle">82%</text><rect class="h6" x="683.4" y="51.0" width="98" height="24" rx="3" data-tip="Turma · Salto
+883 de 1007 registros com sucesso (88%)"/><text class="ct h6t" x="732.4" y="67.0" text-anchor="middle">88%</text><text class="lab" x="174.4" y="93.0" text-anchor="end">  · Derrotar Inimigo</text><rect class="h5" x="183.4" y="77.0" width="98" height="24" rx="3" data-tip="Estudante 1 · Derrotar Inimigo
+24 de 32 registros com sucesso (75%)"/><text class="ct h5t" x="232.4" y="93.0" text-anchor="middle">75%</text><rect class="h4" x="283.4" y="77.0" width="98" height="24" rx="3" data-tip="Estudante 2 · Derrotar Inimigo
+9 de 15 registros com sucesso (60%)"/><text class="ct h4t" x="332.4" y="93.0" text-anchor="middle">60%</text><rect class="h3" x="383.4" y="77.0" width="98" height="24" rx="3" data-tip="Estudante 3 · Derrotar Inimigo
+18 de 34 registros com sucesso (53%)"/><text class="ct h3t" x="432.4" y="93.0" text-anchor="middle">53%</text><rect class="h5" x="483.4" y="77.0" width="98" height="24" rx="3" data-tip="Estudante 4 · Derrotar Inimigo
+16 de 22 registros com sucesso (73%)"/><text class="ct h5t" x="532.4" y="93.0" text-anchor="middle">73%</text><rect class="h5" x="583.4" y="77.0" width="98" height="24" rx="3" data-tip="Estudante 5 · Derrotar Inimigo
+9 de 12 registros com sucesso (75%)"/><text class="ct h5t" x="632.4" y="93.0" text-anchor="middle">75%</text><rect class="h4" x="683.4" y="77.0" width="98" height="24" rx="3" data-tip="Turma · Derrotar Inimigo
+76 de 115 registros com sucesso (66%)"/><text class="ct h4t" x="732.4" y="93.0" text-anchor="middle">66%</text><text class="lab" x="174.4" y="119.0" text-anchor="end">  · Desviar Ataque Inimigo</text><rect class="h0" x="183.4" y="103.0" width="98" height="24" rx="3" data-tip="Estudante 1 · Desviar Ataque Inimigo
+0 de 14 registros com sucesso (0%)"/><text class="ct h0t" x="232.4" y="119.0" text-anchor="middle">0%</text><rect class="h0" x="283.4" y="103.0" width="98" height="24" rx="3" data-tip="Estudante 2 · Desviar Ataque Inimigo
+0 de 14 registros com sucesso (0%)"/><text class="ct h0t" x="332.4" y="119.0" text-anchor="middle">0%</text><rect class="h0" x="383.4" y="103.0" width="98" height="24" rx="3" data-tip="Estudante 3 · Desviar Ataque Inimigo
+0 de 30 registros com sucesso (0%)"/><text class="ct h0t" x="432.4" y="119.0" text-anchor="middle">0%</text><rect class="h0" x="483.4" y="103.0" width="98" height="24" rx="3" data-tip="Estudante 4 · Desviar Ataque Inimigo
+0 de 11 registros com sucesso (0%)"/><text class="ct h0t" x="532.4" y="119.0" text-anchor="middle">0%</text><rect class="h0" x="583.4" y="103.0" width="98" height="24" rx="3" data-tip="Estudante 5 · Desviar Ataque Inimigo
+0 de 29 registros com sucesso (0%)"/><text class="ct h0t" x="632.4" y="119.0" text-anchor="middle">0%</text><rect class="h0" x="683.4" y="103.0" width="98" height="24" rx="3" data-tip="Turma · Desviar Ataque Inimigo
+0 de 98 registros com sucesso (0%)"/><text class="ct h0t" x="732.4" y="119.0" text-anchor="middle">0%</text><text class="lab" x="174.4" y="145.0" text-anchor="end">Tipo Lógica</text><rect class="h1" x="183.4" y="129.0" width="98" height="24" rx="3" data-tip="Estudante 1 · Lógica
+12 de 46 registros com sucesso (26%)"/><text class="ct h1t" x="232.4" y="145.0" text-anchor="middle">26%</text><rect class="h3" x="283.4" y="129.0" width="98" height="24" rx="3" data-tip="Estudante 2 · Lógica
+13 de 28 registros com sucesso (46%)"/><text class="ct h3t" x="332.4" y="145.0" text-anchor="middle">46%</text><rect class="h3" x="383.4" y="129.0" width="98" height="24" rx="3" data-tip="Estudante 3 · Lógica
+8 de 18 registros com sucesso (44%)"/><text class="ct h3t" x="432.4" y="145.0" text-anchor="middle">44%</text><rect class="h3" x="483.4" y="129.0" width="98" height="24" rx="3" data-tip="Estudante 4 · Lógica
+10 de 23 registros com sucesso (43%)"/><text class="ct h3t" x="532.4" y="145.0" text-anchor="middle">43%</text><rect class="h2" x="583.4" y="129.0" width="98" height="24" rx="3" data-tip="Estudante 5 · Lógica
+9 de 31 registros com sucesso (29%)"/><text class="ct h2t" x="632.4" y="145.0" text-anchor="middle">29%</text><rect class="h2" x="683.4" y="129.0" width="98" height="24" rx="3" data-tip="Turma · Lógica
+52 de 146 registros com sucesso (36%)"/><text class="ct h2t" x="732.4" y="145.0" text-anchor="middle">36%</text><text class="lab" x="174.4" y="171.0" text-anchor="end">  · DL</text><rect class="h1" x="183.4" y="155.0" width="98" height="24" rx="3" data-tip="Estudante 1 · DL
+12 de 46 registros com sucesso (26%)"/><text class="ct h1t" x="232.4" y="171.0" text-anchor="middle">26%</text><rect class="h3" x="283.4" y="155.0" width="98" height="24" rx="3" data-tip="Estudante 2 · DL
+13 de 28 registros com sucesso (46%)"/><text class="ct h3t" x="332.4" y="171.0" text-anchor="middle">46%</text><rect class="h3" x="383.4" y="155.0" width="98" height="24" rx="3" data-tip="Estudante 3 · DL
+8 de 18 registros com sucesso (44%)"/><text class="ct h3t" x="432.4" y="171.0" text-anchor="middle">44%</text><rect class="h3" x="483.4" y="155.0" width="98" height="24" rx="3" data-tip="Estudante 4 · DL
+10 de 23 registros com sucesso (43%)"/><text class="ct h3t" x="532.4" y="171.0" text-anchor="middle">43%</text><rect class="h2" x="583.4" y="155.0" width="98" height="24" rx="3" data-tip="Estudante 5 · DL
+9 de 31 registros com sucesso (29%)"/><text class="ct h2t" x="632.4" y="171.0" text-anchor="middle">29%</text><rect class="h2" x="683.4" y="155.0" width="98" height="24" rx="3" data-tip="Turma · DL
+52 de 146 registros com sucesso (36%)"/><text class="ct h2t" x="732.4" y="171.0" text-anchor="middle">36%</text></svg></div><p class="sub">Taxa de sucesso por fase e tipo da turma (fases sem registros do tipo ficam sem ponto)</p><div class="legend"><span class="k"><i class="line bg-mec"></i>Mecânica</span><span class="k"><i class="line bg-log"></i>Lógica</span></div><div class="chart-wrap"><svg class="chart" viewBox="0 0 1180 240" role="img" aria-label="Taxa de sucesso por fase da turma" style="max-width:1180px;min-width:520px"><line class="gl" x1="44" x2="1166" y1="214.0" y2="214.0"/><text class="ax" x="38" y="218.0" text-anchor="end">0%</text><line class="gl" x1="44" x2="1166" y1="164.0" y2="164.0"/><text class="ax" x="38" y="168.0" text-anchor="end">25%</text><line class="gl" x1="44" x2="1166" y1="114.0" y2="114.0"/><text class="ax" x="38" y="118.0" text-anchor="end">50%</text><line class="gl" x1="44" x2="1166" y1="64.0" y2="64.0"/><text class="ax" x="38" y="68.0" text-anchor="end">75%</text><line class="gl" x1="44" x2="1166" y1="14.0" y2="14.0"/><text class="ax" x="38" y="18.0" text-anchor="end">100%</text><text class="ax" x="87.2" y="232" text-anchor="middle">F1</text><text class="ax" x="173.5" y="232" text-anchor="middle">F2</text><text class="ax" x="259.8" y="232" text-anchor="middle">F3</text><text class="ax" x="346.1" y="232" text-anchor="middle">F4</text><text class="ax" x="432.4" y="232" text-anchor="middle">F5</text><text class="ax" x="518.7" y="232" text-anchor="middle">F6</text><text class="ax" x="605.0" y="232" text-anchor="middle">F7</text><text class="ax" x="691.3" y="232" text-anchor="middle">F8</text><text class="ax" x="777.6" y="232" text-anchor="middle">F9</text><text class="ax" x="863.9" y="232" text-anchor="middle">F10</text><text class="ax" x="950.2" y="232" text-anchor="middle">F11</text><text class="ax" x="1036.5" y="232" text-anchor="middle">F12</text><text class="ax" x="1122.8" y="232" text-anchor="middle">F13</text><path class="ln l-mec" d="M87.2,14.0L173.5,54.0L259.8,35.6L346.1,20.7L432.4,24.7L518.7,49.6L605.0,22.7L691.3,79.4L777.6,37.9L863.9,48.2L950.2,55.7L1036.5,36.2L1122.8,90.0"/><circle class="c-mec ring" cx="87.2" cy="14.0" r="4"/><circle class="hit" cx="87.2" cy="14.0" r="9" data-tip="Fase 1 · Mecânica
+6 de 6 (100%)"/><circle class="c-mec ring" cx="173.5" cy="54.0" r="4"/><circle class="hit" cx="173.5" cy="54.0" r="9" data-tip="Fase 2 · Mecânica
+28 de 35 (80%)"/><circle class="c-mec ring" cx="259.8" cy="35.6" r="4"/><circle class="hit" cx="259.8" cy="35.6" r="9" data-tip="Fase 3 · Mecânica
+66 de 74 (89%)"/><circle class="c-mec ring" cx="346.1" cy="20.7" r="4"/><circle class="hit" cx="346.1" cy="20.7" r="9" data-tip="Fase 4 · Mecânica
+29 de 30 (97%)"/><circle class="c-mec ring" cx="432.4" cy="24.7" r="4"/><circle class="hit" cx="432.4" cy="24.7" r="9" data-tip="Fase 5 · Mecânica
+53 de 56 (95%)"/><circle class="c-mec ring" cx="518.7" cy="49.6" r="4"/><circle class="hit" cx="518.7" cy="49.6" r="9" data-tip="Fase 6 · Mecânica
+74 de 90 (82%)"/><circle class="c-mec ring" cx="605.0" cy="22.7" r="4"/><circle class="hit" cx="605.0" cy="22.7" r="9" data-tip="Fase 7 · Mecânica
+22 de 23 (96%)"/><circle class="c-mec ring" cx="691.3" cy="79.4" r="4"/><circle class="hit" cx="691.3" cy="79.4" r="9" data-tip="Fase 8 · Mecânica
+35 de 52 (67%)"/><circle class="c-mec ring" cx="777.6" cy="37.9" r="4"/><circle class="hit" cx="777.6" cy="37.9" r="9" data-tip="Fase 9 · Mecânica
+81 de 92 (88%)"/><circle class="c-mec ring" cx="863.9" cy="48.2" r="4"/><circle class="hit" cx="863.9" cy="48.2" r="9" data-tip="Fase 10 · Mecânica
+296 de 357 (83%)"/><circle class="c-mec ring" cx="950.2" cy="55.7" r="4"/><circle class="hit" cx="950.2" cy="55.7" r="9" data-tip="Fase 11 · Mecânica
+38 de 48 (79%)"/><circle class="c-mec ring" cx="1036.5" cy="36.2" r="4"/><circle class="hit" cx="1036.5" cy="36.2" r="9" data-tip="Fase 12 · Mecânica
+32 de 36 (89%)"/><circle class="c-mec ring" cx="1122.8" cy="90.0" r="4"/><circle class="hit" cx="1122.8" cy="90.0" r="9" data-tip="Fase 13 · Mecânica
+199 de 321 (62%)"/><path class="ln l-log" d="M173.5,142.6L259.8,179.2L346.1,139.0L432.4,214.0L518.7,111.9M777.6,14.0"/><circle class="c-log ring" cx="173.5" cy="142.6" r="4"/><circle class="hit" cx="173.5" cy="142.6" r="9" data-tip="Fase 2 · Lógica
+5 de 14 (36%)"/><circle class="c-log ring" cx="259.8" cy="179.2" r="4"/><circle class="hit" cx="259.8" cy="179.2" r="9" data-tip="Fase 3 · Lógica
+8 de 46 (17%)"/><circle class="c-log ring" cx="346.1" cy="139.0" r="4"/><circle class="hit" cx="346.1" cy="139.0" r="9" data-tip="Fase 4 · Lógica
+6 de 16 (38%)"/><circle class="c-log ring" cx="432.4" cy="214.0" r="4"/><circle class="hit" cx="432.4" cy="214.0" r="9" data-tip="Fase 5 · Lógica
+0 de 14 (0%)"/><circle class="c-log ring" cx="518.7" cy="111.9" r="4"/><circle class="hit" cx="518.7" cy="111.9" r="9" data-tip="Fase 6 · Lógica
+24 de 47 (51%)"/><circle class="c-log ring" cx="777.6" cy="14.0" r="4"/><circle class="hit" cx="777.6" cy="14.0" r="9" data-tip="Fase 9 · Lógica
+9 de 9 (100%)"/></svg></div><p class=note>Taxas com n pequeno são instáveis. A categoria é um agrupamento pelo nome registrado; não presume o conteúdo do desafio. Não indica domínio de lógica ou de habilidade motora.</p></article><article class="card"><header><span class="mid">M01</span><h3>Progresso nas fases</h3><p class="desc">Fases desbloqueadas, com tentativas registradas e com status FINALIZADA, por estudante e por fase.</p><p class="fields"><span>Campos dos logs:</span><code>game_data.number_phases</code><code>game_data.phases_unlocked</code><code>phases[].phase_id</code><code>phases[].status</code><code>sections[].conclusion</code></p></header><div class="legend"><span class="k"><i class="bg-v"></i>Estudantes com status FINALIZADA</span><span class="k"><i class="bg-d"></i>Com tentativas, sem FINALIZADA</span></div><div class="chart-wrap"><svg class="chart" viewBox="0 0 560 200" role="img" aria-label="Estudantes que finalizaram cada fase" style="max-width:560px;min-width:520px"><line class="gl" x1="44" x2="550" y1="174.0" y2="174.0"/><text class="ax" x="38" y="178.0" text-anchor="end">0</text><line class="gl" x1="44" x2="550" y1="124.7" y2="124.7"/><text class="ax" x="38" y="128.7" text-anchor="end">2</text><line class="gl" x1="44" x2="550" y1="75.3" y2="75.3"/><text class="ax" x="38" y="79.3" text-anchor="end">4</text><line class="gl" x1="44" x2="550" y1="26.0" y2="26.0"/><text class="ax" x="38" y="30.0" text-anchor="end">6</text><text class="ax" x="4" y="12">estudantes</text><line class="bl" x1="44" x2="550" y1="174.0" y2="174.0"/><path class="c-v" d="M51.5,174.0V54.7A4,4 0 0 1 55.5,50.7H71.5A4,4 0 0 1 75.5,54.7V174.0Z" data-tip="Fase 1
+Finalizaram: 5 de 5"/><text class="ax" x="63.5" y="192" text-anchor="middle">F1</text><path class="c-v" d="M90.4,174.0V54.7A4,4 0 0 1 94.4,50.7H110.4A4,4 0 0 1 114.4,54.7V174.0Z" data-tip="Fase 2
+Finalizaram: 5 de 5"/><text class="ax" x="102.4" y="192" text-anchor="middle">F2</text><path class="c-v" d="M129.3,174.0V54.7A4,4 0 0 1 133.3,50.7H149.3A4,4 0 0 1 153.3,54.7V174.0Z" data-tip="Fase 3
+Finalizaram: 5 de 5"/><text class="ax" x="141.3" y="192" text-anchor="middle">F3</text><path class="c-v" d="M168.2,174.0V54.7A4,4 0 0 1 172.2,50.7H188.2A4,4 0 0 1 192.2,54.7V174.0Z" data-tip="Fase 4
+Finalizaram: 5 de 5"/><text class="ax" x="180.2" y="192" text-anchor="middle">F4</text><path class="c-v" d="M207.2,174.0V54.7A4,4 0 0 1 211.2,50.7H227.2A4,4 0 0 1 231.2,54.7V174.0Z" data-tip="Fase 5
+Finalizaram: 5 de 5"/><text class="ax" x="219.2" y="192" text-anchor="middle">F5</text><path class="c-v" d="M246.1,174.0V54.7A4,4 0 0 1 250.1,50.7H266.1A4,4 0 0 1 270.1,54.7V174.0Z" data-tip="Fase 6
+Finalizaram: 5 de 5"/><text class="ax" x="258.1" y="192" text-anchor="middle">F6</text><path class="c-v" d="M285.0,174.0V54.7A4,4 0 0 1 289.0,50.7H305.0A4,4 0 0 1 309.0,54.7V174.0Z" data-tip="Fase 7
+Finalizaram: 5 de 5"/><text class="ax" x="297.0" y="192" text-anchor="middle">F7</text><path class="c-v" d="M323.9,174.0V54.7A4,4 0 0 1 327.9,50.7H343.9A4,4 0 0 1 347.9,54.7V174.0Z" data-tip="Fase 8
+Finalizaram: 5 de 5"/><text class="ax" x="335.9" y="192" text-anchor="middle">F8</text><path class="c-v" d="M362.8,174.0V54.7A4,4 0 0 1 366.8,50.7H382.8A4,4 0 0 1 386.8,54.7V174.0Z" data-tip="Fase 9
+Finalizaram: 5 de 5"/><text class="ax" x="374.8" y="192" text-anchor="middle">F9</text><path class="c-v" d="M401.8,174.0V54.7A4,4 0 0 1 405.8,50.7H421.8A4,4 0 0 1 425.8,54.7V174.0Z" data-tip="Fase 10
+Finalizaram: 5 de 5"/><text class="ax" x="413.8" y="192" text-anchor="middle">F10</text><path class="c-v" d="M440.7,174.0V54.7A4,4 0 0 1 444.7,50.7H460.7A4,4 0 0 1 464.7,54.7V174.0Z" data-tip="Fase 11
+Finalizaram: 5 de 5"/><text class="ax" x="452.7" y="192" text-anchor="middle">F11</text><path class="c-v" d="M479.6,174.0V54.7A4,4 0 0 1 483.6,50.7H499.6A4,4 0 0 1 503.6,54.7V174.0Z" data-tip="Fase 12
+Finalizaram: 5 de 5"/><text class="ax" x="491.6" y="192" text-anchor="middle">F12</text><path class="c-v" d="M518.5,174.0V75.3A0,0 0 0 1 518.5,75.3H542.5A0,0 0 0 1 542.5,75.3V174.0Z" data-tip="Fase 13
+Finalizaram: 4 de 5"/><path class="c-d" d="M518.5,73.3V54.7A4,4 0 0 1 522.5,50.7H538.5A4,4 0 0 1 542.5,54.7V73.3Z" data-tip="Fase 13
+Com tentativas, sem status FINALIZADA: Estudante 5"/><text class="ax" x="530.5" y="192" text-anchor="middle">F13</text></svg></div><p class="sub">Por estudante (number_phases = 13)</p><div class="tw"><table class="t"><thead><tr><th class="">Estudante</th><th class="n">Desbloqueadas</th><th class="n">Com tentativas</th><th class="n">Finalizadas</th><th class="n">Com vitória</th><th class="n">% finalizadas</th><th class="">Não finalizadas</th></tr></thead><tbody><tr><td class="">Estudante 1</td><td class="n">13</td><td class="n">13</td><td class="n">13</td><td class="n">13</td><td class="n">100%</td><td class="">—</td></tr><tr><td class="">Estudante 2</td><td class="n">13</td><td class="n">13</td><td class="n">13</td><td class="n">13</td><td class="n">100%</td><td class="">—</td></tr><tr><td class="">Estudante 3</td><td class="n">13</td><td class="n">13</td><td class="n">13</td><td class="n">13</td><td class="n">100%</td><td class="">—</td></tr><tr><td class="">Estudante 4</td><td class="n">13</td><td class="n">13</td><td class="n">13</td><td class="n">13</td><td class="n">100%</td><td class="">—</td></tr><tr><td class="">Estudante 5</td><td class="n">12</td><td class="n">13</td><td class="n">12</td><td class="n">12</td><td class="n">92%</td><td class="">Fase 13</td></tr></tbody></table></div><p class=note>Status FINALIZADA é a conclusão registrada pelo jogo; não indica domínio de conteúdo.</p></article></div></section>
+</main>
+<div id="tip" hidden></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function hide(){tip.hidden=true;}
+  document.addEventListener('mousemove',function(e){
+    var t=e.target.closest?e.target.closest('[data-tip]'):null;
+    if(!t){hide();return;}
+    tip.textContent=t.getAttribute('data-tip');tip.hidden=false;
+    var x=e.clientX+14,y=e.clientY+14,w=tip.offsetWidth,h=tip.offsetHeight;
+    if(x+w>window.innerWidth-8)x=e.clientX-w-14; if(y+h>window.innerHeight-8)y=e.clientY-h-14;
+    tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px';
+  });
+  document.addEventListener('scroll',hide,true);
+  var tabs=document.querySelectorAll('nav.tabs button[data-tab]');
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+    document.querySelectorAll('section.tab').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.tab);});
+    try{history.replaceState(null,'','#'+b.dataset.tab);}catch(e){}
+  });});
+  if(location.hash){var b=document.querySelector('nav.tabs button[data-tab="'+location.hash.slice(1)+'"]');if(b)b.click();}
+  document.querySelectorAll('select[data-group]').forEach(function(s){
+    function upd(){document.querySelectorAll('.view[data-group="'+s.dataset.group+'"]').forEach(function(v){v.classList.toggle('on',v.dataset.key===s.value);});}
+    s.addEventListener('change',upd);upd();
+  });
+  var th=document.getElementById('theme');
+  if(th){var modes=['auto','light','dark'],lab={auto:'Tema: automático',light:'Tema: claro',dark:'Tema: escuro'},i=0;
+    th.addEventListener('click',function(){i=(i+1)%3;var m=modes[i];if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);th.textContent=lab[m];});}
+})();
+</script>
+</body></html>
